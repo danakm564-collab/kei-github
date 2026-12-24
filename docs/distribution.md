@@ -1,0 +1,72 @@
+# Distribution and pilot runbook
+
+Status: alpha source candidate. The code does not publish, deploy or create a GitHub App. The canonical skill remains `skills/kei-github/`. The generated plugin is checked byte-for-byte against it. Do not install both the standalone skill and the bundled plugin into the same host if duplicate skill discovery is undesirable.
+
+## 1. Review and local pilot (no remote changes)
+
+- Use a reviewed Git commit of this repository. Do not follow an unreviewed development branch in a shared workspace.
+- Run `python3 scripts/validate.py`, `python3 -m unittest discover -s tests -v`, `npm run check:plugin`, and `npm test` (Node 22+).
+- Register the checkout as a local marketplace in a compatible Codex CLI:
+
+  ```sh
+  codex plugin marketplace add .
+  codex plugin list --marketplace kei-github-marketplace --available
+  codex plugin add kei-github@kei-github-marketplace
+  codex plugin list --marketplace kei-github-marketplace
+  ```
+
+- In ChatGPT desktop, select the marketplace/plugin in the directory if supported. Start a fresh conversation, connect GitHub through the official host UI, and invoke Kei with a read-only request. Do not expect a skill installation to authorize GitHub.
+- Run the separate CLI locally with `node bin/kei-github.mjs install` (not required when installing the plugin).
+
+## 2. Workspace pilot, OTA (admin action)
+
+Official guide: https://learn.chatgpt.com/docs/enterprise/plugin-management
+
+Use an isolated test workspace or restricted pilot role, with explicit workspace-admin approval:
+
+1. In Admin > Plugins > Add > Import marketplace, enter the public repository URL in Source.
+2. Leave Path blank (catalog at `.agents/plugins/marketplace.json`). Enter the exact reviewed commit as Branch, tag, or commit for the first pilot.
+3. Inspect import results, choose Available for the pilot role only, and keep connector permissions separate. Each tester authorizes their own GitHub account through the official connector.
+4. Test install, fresh-chat invocation, authorized and unauthorized repo discovery, and no mutation from read-only prompts.
+5. After maintainer approval and a staged release, configure a reviewed release branch as source if automatic daily sync is desired. Verify Sync now, exact version, per-plugin errors, and no unintended permission changes.
+6. For rollback, use the approved prior commit/package via administrator-controlled source or a new reviewed revert release. Do not delete the marketplace as a rollback (that can delete imported plugins). Validate the effective version and settings.
+
+Workspace UI availability, admin authorization, remote import, daily sync and cross-account testing are not proven by local marketplace installation.
+
+## 3. npm CLI and rollback
+
+The package name and registry publication have not been verified. Once approved, published and verified, the intended commands are:
+
+```sh
+npx kei-github@1.1.0-alpha.1 install
+npx kei-github@1.1.0-alpha.1 doctor
+npx kei-github@<approved-new-version> update
+npx kei-github@<approved-new-version> rollback
+```
+
+Replace the version placeholder before running; do not use an unreviewed latest version. Before publication, run the same actions with `node bin/kei-github.mjs` from a reviewed checkout. npm is the transport: the CLI installs its own bundled version, not arbitrary remote URLs or scripts. An explicit update uses the version of the invoked executable; there is no silent background updater.
+
+The CLI writes only its user-level standalone skill and its manager state under `~/.agents`. It refuses unmanaged or modified content, checks local content SHA-256, stages updates and preserves one previous version. The hash detects corruption/editing, not authenticity of a publisher; use registry integrity, reviewed commit/release and signed provenance at publication. Recovery from abrupt interruption may require manual inspection of lock, stage, old and previous directories; do not delete them blindly. On disk errors, inspect doctor and preserve files before retrying.
+
+Run `kei-github uninstall` only to remove a managed installation including rollback history. This does not disconnect GitHub or remove host-managed plugins. Manually review local modifications before switching installers.
+
+## 4. GitHub authorization and local MCP
+
+`kei-github login` explicitly invokes official GitHub CLI browser authorization. It stores no additional credentials; GitHub CLI owns its credential storage. Review the consent scopes. The CLI/MCP calls use only GET but the underlying gh token can have wider permissions; do not equate read-only functions with a read-only token. Use `kei-github whoami`, `kei-github repos` (first 30 results) and `kei-github status owner/repo` to verify selected context. To revoke/change accounts use the official GitHub or gh controls; the installer does not revoke shared gh credentials.
+
+Local experimental stdio MCP can be started with `node bin/kei-github.mjs mcp` from a trusted checkout, or an installed executable `kei-github mcp` in a compatible local client. It exposes only identity, repo list and exact repo status, using local gh authorization. Never forward its stdio to an unauthenticated public web endpoint. GitHub data returned by tools is private to the authorized client session, and must not be published in a public issue. Protocol tested with fixture responses, not a full external MCP-client certification.
+
+Next stage, if approved: create a dedicated GitHub App with selected-repository access, OAuth authorization with state/PKCE as appropriate, short-lived tokens, tenant isolation and revocation; integrate a maintained MCP SDK with Streamable HTTP and OAuth 2.1, public HTTPS, origin/client checks, explicit audience validation, rate limits and redacted logging. Use official GitHub and OpenAI auth documentation; independently test anonymous, expired-token, wrong-user and cross-tenant requests. No remote MCP URL or OAuth credential is bundled in the alpha marketplace. Public submission with remote MCP should wait for that integration: OpenAI currently requires the MCP configuration on initial submission if used.
+
+## 5. Release and public directory gates
+
+- Confirm repository access, package name availability, branch protection and package privacy scan.
+- Run tests on supported OSes, create signed immutable release/tag and provenance/checksum, and package only reviewed files. Never publish from a pull request's unreviewed branch.
+- Admin completes workspace pilot and a second authorized account tests its own repositories. A public release is not proof of a ChatGPT directory listing.
+- For a public plugin, prepare the separate reviewed package, publisher verification, privacy and terms disclosures, stable HTTPS/OAuth configuration if using remote MCP, platform review, and maintainer-approved publication. End users install through the directory, not ZIP.
+- Do not grant write access or deploy production on the basis of successful local tests.
+
+Official guides:
+- https://developers.openai.com/plugins/build/plugins
+- https://developers.openai.com/plugins/deploy/submission
+- https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/deciding-when-to-build-a-github-app
