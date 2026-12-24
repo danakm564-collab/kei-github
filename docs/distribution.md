@@ -2,6 +2,15 @@
 
 Status: alpha source candidate. The code does not publish, deploy or create a GitHub App. The canonical skill remains `skills/kei-github/`. The generated plugin is checked byte-for-byte against it. Do not install both the standalone skill and the bundled plugin into the same host if duplicate skill discovery is undesirable.
 
+## One-command setup from a reviewed checkout
+
+With Node 22+ and Git, run one command from the repository root:
+
+- Codex (Bash): `node bin/kei-github.mjs codex "$(git rev-parse HEAD)"`. This registers the public GitHub marketplace at the specified commit and verifies plugin activation via Codex CLI. The commit must be available upstream. Use a CLI with `plugin marketplace list --json`, `plugin marketplace add --ref` and `plugin list --json`.
+- ChatGPT (Bash): `node bin/kei-github.mjs chatgpt "$(git rev-parse HEAD)"`. This prints the admin import fields offline. Follow section 2 to complete the import. A pinned commit stays fixed until an admin changes the ref.
+
+Choose one installation per host. The Codex command stops if it finds the standalone user skill or an existing marketplace. If registration succeeds but installation fails, inspect `codex plugin marketplace list --json` and verify the source and configured ref before retrying only `codex plugin add kei-github@kei-github-marketplace`. Check `codex plugin list --marketplace kei-github-marketplace --json` for the enabled plugin. The standalone CLI doctor only reports the standalone skill.
+
 ## 1. Review and local pilot (no remote changes)
 
 - Use a reviewed Git commit of this repository. Do not follow an unreviewed development branch in a shared workspace.

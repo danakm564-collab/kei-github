@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { setup } from '../lib/hosts.mjs';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
@@ -9,13 +10,14 @@ const root=new URL('../',import.meta.url);
 const pkg=JSON.parse(readFileSync(new URL('package.json',root)));
 const [action='help',arg,...extra]=process.argv.slice(2);
 try {
-  if(extra.length || (arg && action!=='status')) throw Error('Unexpected arguments');
+  if(extra.length || (arg && !['status','codex','chatgpt'].includes(action))) throw Error('Unexpected arguments');
   let result;
   switch(action) {
     case 'help': case '--help':
-      console.log('kei-github install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
+      console.log('kei-github codex SHA | chatgpt SHA | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
       break;
     case '--version': console.log(pkg.version); break;
+    case 'codex': case 'chatgpt': result=setup(action,arg); break;
     case 'install': case 'update': case 'rollback': case 'doctor': case 'uninstall':
       result=operate({home:homedir(),action,source:fileURLToPath(new URL('skills/kei-github',root)),version:pkg.version}); break;
     case 'mcp': serve(pkg.version); break;

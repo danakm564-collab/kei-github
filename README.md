@@ -12,6 +12,13 @@ Kei GitHub is an open Agent Skill for coordinating work across individual GitHub
 
 ### Installation
 
+**Tanpa ZIP · pilih satu tujuan**
+
+Gunakan Node.js 22+, Git, dan SHA lengkap dari commit yang sudah ditinjau dan memuat perintah ini. Ganti kedua `SHA` dengan nilai yang sama. Jalankan hanya perintah untuk tujuanmu.
+
+- **Codex** — `npx github:danakm564-collab/kei-github#SHA codex SHA` mendaftarkan marketplace, memasang plugin, lalu memeriksa status aktif. Memerlukan Codex CLI dengan dukungan plugin dan keluaran JSON. Tidak memerlukan `gh skill`.
+- **ChatGPT** — `npx github:danakm564-collab/kei-github#SHA chatgpt SHA` hanya menampilkan pengaturan impor. Admin workspace yang mendukung impor bisa langsung membuka **Admin → Plugins → Add → Import marketplace**, mengisi Source dengan `https://github.com/danakm564-collab/kei-github`, membiarkan Path kosong, dan memasukkan SHA tersebut. Setelah admin memberikan akses, pilih Kei GitHub di Plugins. [Panduan admin](docs/distribution.md#2-workspace-pilot-ota-admin-action).
+
 **OTA pilot (marketplace; no manual ZIP)**
 
 A reviewed checkout containing the marketplace can be registered and installed in supported Codex environments:
