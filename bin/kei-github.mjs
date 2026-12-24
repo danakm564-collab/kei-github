@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {runTask} from '../lib/tasks.mjs';
 import { verifyRegistry, connection } from '../lib/verify.mjs';
 import { spawnSync } from 'node:child_process';
 import { setup, sync } from '../lib/hosts.mjs';
@@ -12,12 +13,13 @@ const root=new URL('../',import.meta.url);
 const pkg=JSON.parse(readFileSync(new URL('package.json',root)));
 const [action='help',arg,...extra]=process.argv.slice(2);
 try {
-  if(extra.length || (arg && !['status','auto','codex','chatgpt'].includes(action))) throw Error('Unexpected arguments');
+  if(action!=='task' && (extra.length || (arg && !['status','auto','codex','chatgpt'].includes(action)))) throw Error('Unexpected arguments');
   let result;
   switch(action) {
     case 'help': case '--help':
-      console.log('kei-github {auto|codex|chatgpt} {SHA|--track} | sync | start | verify | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
+      console.log('kei-github task init|list|next|claim|heartbeat|release owner/repo [CODE] [SESSION] | {auto|codex|chatgpt} {SHA|--track} | sync | start | verify | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
       break;
+    case 'task': result=runTask(process.argv.slice(3)); break;
     case '--version': console.log(pkg.version); break;
     case 'sync': result=sync(); break;
     case 'start': {

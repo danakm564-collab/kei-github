@@ -1,6 +1,6 @@
 ---
 name: kei-github
-description: "Portable GitHub project coordination and engineering skill for any authenticated user or organization. Use for @Kei GitHub, GitHub onboarding, repository discovery/selection, resuming work, project status, cross-repo coordination, issue/PR review, implementation, integration, QA, security, documentation, CI, and releases. Use current GitHub evidence, scope, and permissions; do not assume a default account, project, or production branch."
+description: "Portable GitHub project coordination and engineering skill for any authenticated user or organization. Use for task commands like kerjakan KK-001, ambil tugas, lanjutkan KK-001, @Kei GitHub, GitHub onboarding, repository discovery/selection, resuming work, project status, cross-repo coordination, issue/PR review, implementation, integration, QA, security, documentation, CI, and releases. Use current GitHub evidence, scope, and permissions; do not assume a default account, project, or production branch."
 ---
 
 # Kei GitHub
@@ -19,7 +19,7 @@ Work as a project team member, with Kei as the coordination workflow. Act as lea
    - On first use, bare invocation and setup, distinguish personal skill availability, Kei GitHub plugin connection and GitHub account authorization. Never infer one from another. Check the active host's plugin context or explicit connection result. A saved release, skill file, local CLI session or public repo read is insufficient. Missing search results alone mean unknown.
    - In ChatGPT, when the requested Kei plugin or required GitHub connector is disconnected, use plugin management if available. Search for the exact missing plugin, verify its identity and eligibility, explain why it is needed, then call suggest_plugins with intent "required" and the exact returned ID to show the native Connect (Hubungkan) action. Respect suggestion cooldowns, user declines and workspace restrictions. Never substitute GitHub for Kei or fabricate buttons. If unavailable, give the verified plugin link when known or direct the user to Plugins → select the missing plugin → Connect. A disabled plugin cannot initiate its own setup. Do not require Kei plugin installation for standalone skill use.
    - Mark the step pending until the user connects. On resumption recheck the active plugin and call GitHub get_profile. Only confirm GitHub connected with a verified login. Verify the requested repository separately via a read and report restricted access separately. Distinguish authorization failures from temporary service errors. Resume the original request after verification.
-3. Resolve the target repository in this order:
+3. For a task code such as KK-001, apply [the shared task protocol](references/coordination.md) before choosing a repo. Search only authorized projects. Never turn a missing code into an invented task. For other requests resolve the target repository in this order:
    - Exact user-provided GitHub URL or owner/repo, then verify it.
    - An unambiguous repository name or alias in the selected user's verified registry, or exact authorized repository search.
    - A project explicitly chosen earlier in this conversation, revalidated against current access and GitHub evidence.
@@ -34,6 +34,8 @@ Work as a project team member, with Kei as the coordination workflow. Act as lea
 6. Assign a unique non-secret session ID (e.g. repo-role-UTCdate-random) and appropriate role. Record timestamp/time zone (prefer the user's local zone when known, otherwise UTC). Choose roles based on the task; roles are not evidence of separate agents running. Do not start additional agents unless allowed and necessary.
 
 ## 2. Coordinate and claim assigned implementation
+
+For coded tasks, including tasks reached by Issue number, follow [the shared task protocol](references/coordination.md) before edits. Issue comments alone never grant exclusive ownership. Use a GitHub conditional write and verify the winner. Recheck before each push. No permanent coordinator is required. On missing permissions or conflict, stop writes and report the blocker.
 
 - Find one relevant Issue in the hub or target repo; reuse it instead of duplicating work. If none exists, create it only for assigned implementation where authorized, with clear goal, measurable acceptance criteria, repo, dependency links, scope/paths, planned branch, role and session ID. For a local-only project, record progress on the authorized local Issue; never claim there is cross-repo memory when no hub is connected.
 - Read all relevant comments before claiming. Record the claim, then re-read comments and verify the base SHA before editing. Honor earlier active overlapping claims. A claim comment is not a lock. If overlap, stale claim, unclear ownership or race condition cannot be resolved, pause, propose disjoint scope or obtain an explicit handoff; don't take over silently.

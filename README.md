@@ -162,3 +162,19 @@ Tag/nama panggilan tergantung pada host. Skill tidak bisa menjamin login otomati
 ## License
 
 [MIT](LICENSE). Kei GitHub is community-maintained source and is not an official GitHub or OpenAI service.
+
+## Tugas lintas akun
+
+Ketik **kerjakan KK-001** pada chat yang sudah mengaktifkan Kei GitHub. Gunakan judul Issue seperti `[KK-001] Perbaiki navigasi`, label `ready`, prioritas opsional `p0` hingga `p3`, serta baris `Scope: src/nav, tests/nav` dan `Depends-on: #12` jika diperlukan. Kode harus unik. Semua akun perlu izin tulis pada repo yang sama. Untuk pembaruan dari versi lama, gunakan `npx kei-github@latest update`.
+
+CLI memerlukan GitHub CLI terautentikasi. Ganti OWNER/REPO dan SESSION dengan nilai yang sesuai.
+
+```sh
+npx kei-github task init OWNER/REPO
+npx kei-github task claim KK-001
+npx kei-github task list OWNER/REPO
+npx kei-github task heartbeat OWNER/REPO KK-001 SESSION
+npx kei-github task release OWNER/REPO KK-001 SESSION
+```
+
+Gunakan `task next OWNER/REPO` untuk mengambil satu tugas prioritas. CLI mengelola klaim, agen mengerjakan tugas. Pencarian lintas banyak repo bisa terkena batas GitHub. Gunakan `task claim OWNER/REPO KK-001` jika perlu. Semua sesi harus mengikuti [protokol yang sama](skills/kei-github/references/coordination.md#shared-task-protocol). Klaim disimpan pada branch kei/claims dan terlihat sesuai akses repo. Jangan masukkan rahasia. Periksa pemicu CI sebelum inisialisasi. ID sesi membantu koordinasi dan tidak membatasi izin pengguna lain. Sesi lama ditandai setelah dua jam, pengambilalihan perlu serah terima atau konfirmasi pemilik.
