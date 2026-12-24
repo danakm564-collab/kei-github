@@ -1,6 +1,22 @@
 # Pasang Kei GitHub tanpa ZIP
 
-[![Install Kei GitHub](install-button.svg)](#pilih-platform)
+[![Install Kei GitHub](install-button.svg)](#skill-mandiri)
+
+## Skill mandiri
+
+**Pilihan cepat untuk Codex.** Gunakan Node.js 22+ dan npm. Salin perintah ini di terminal pengguna tujuan. Versi ini terkunci pada commit yang diuji. Tidak perlu login npm atau GitHub untuk mengunduh sumber publik.
+
+```sh
+npx https://codeload.github.com/danakm564-collab/kei-github/tar.gz/5745734abd9d393d3430ce144991cfdae66133a3 install
+```
+
+Buka sesi Codex baru dan cari `$kei-github`. Untuk memeriksa versi dan integritas file lokal, jalankan perintah ini.
+
+```sh
+npx https://codeload.github.com/danakm564-collab/kei-github/tar.gz/5745734abd9d393d3430ce144991cfdae66133a3 doctor
+```
+
+Lokasi instalasi adalah `~/.agents/skills/kei-github`. Ganti `doctor` dengan `uninstall` untuk melepasnya. Untuk pembaruan, gunakan URL commit baru yang telah diperiksa dengan `update`. Gunakan `rollback` untuk kembali satu versi.
 
 ## Pilih platform
 
@@ -8,11 +24,13 @@
 | --- | --- |
 | [Codex CLI](#codex-cli) | Satu perintah di terminal komputer pengguna |
 | [ChatGPT](#chatgpt) | Impor sekali per workspace oleh admin |
-| [Skill mandiri](#skill-mandiri) | Node.js 22+ dan Git, tanpa marketplace |
+| [Skill mandiri](#skill-mandiri) | Node.js 22+ dan npm, tanpa marketplace |
 
-Gunakan satu jalur per perangkat agar skill tidak muncul dua kali. Setiap pengguna menghubungkan akun GitHub sendiri. Cek sumber sebelum menjalankan kode. Perintah di bawah mengikuti branch yang dapat berubah.
+Gunakan satu jalur per perangkat agar skill tidak muncul dua kali. Setiap pengguna menghubungkan akun GitHub sendiri. Cek sumber sebelum menjalankan kode. Perintah marketplace di bawah mengikuti branch yang dapat berubah.
 
 ## Codex CLI
+
+Gunakan jalur plugin ini hanya jika belum memasang skill mandiri.
 
 Dengan Codex CLI yang mendukung plugin, Git, Node.js 22+ dan npm, salin perintah ini.
 
@@ -54,15 +72,6 @@ Ganti `start` dengan `sync` untuk memperbarui tanpa membuka sesi. Untuk melepas 
 4. Jika akun pribadi tidak memiliki menu impor atau akses ke plugin bersama, gunakan Codex CLI sambil menunggu ketersediaan direktori publik. Memasang di terminal tidak mengubah pengaturan akun ChatGPT.
 
 [Panduan impor OpenAI](https://learn.chatgpt.com/docs/enterprise/plugin-management)
-
-## Skill mandiri
-
-```sh
-npx github:danakm564-collab/kei-github#fix/portable-install install
-npx github:danakm564-collab/kei-github#fix/portable-install doctor
-```
-
-Pemasangan berlaku untuk pengguna lokal di `~/.agents/skills/kei-github`. Ganti `doctor` dengan `update`, `rollback`, atau `uninstall` sesuai kebutuhan. Hindari nama paket npm tanpa alamat GitHub sampai penerbitnya terverifikasi.
 
 ## Uji di akun kedua
 
