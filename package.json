@@ -6,7 +6,7 @@
   "license": "MIT",
   "engines": { "node": ">=22" },
   "bin": { "kei-github": "./bin/kei-github.mjs" },
-  "files": ["bin/", "lib/", "skills/", "README.md", "LICENSE", "SECURITY.md", "docs/distribution.md"],
+  "files": ["bin/", "lib/", "skills/", "README.md", "LICENSE", "SECURITY.md", "docs/distribution.md", "docs/install.md"],
   "scripts": {
     "build:plugin": "node scripts/build-plugin.mjs",
     "check:plugin": "node scripts/build-plugin.mjs --check",
