@@ -4,13 +4,31 @@
 
 Kei GitHub is an open Agent Skill for coordinating work across individual GitHub repositories and teams. It resolves the user's authorized account and project, uses current evidence from GitHub, and guides status checks, planning, implementation, reviews, cross-repository integrations and releases. The alpha distribution adds a local CLI and marketplace plugin; it is not a hosted GitHub App, background service, or credential manager.
 
-[Installation](#installation) · [First use](#first-use) · [Workflow](#how-it-works) · [Bahasa Indonesia](#bahasa-indonesia)
+[Installation](#installation) · [Panduan install (Indonesia)](docs/install.md) · [First use](#first-use) · [Workflow](#how-it-works) · [Bahasa Indonesia](#bahasa-indonesia)
 
 ## Quick start
 
 **Prerequisites:** a host supporting Agent Skills and an authorized GitHub connector, CLI or MCP. The skill does not grant GitHub permissions or perform unattended work.
 
 ### Installation
+
+**Quick install guide / Panduan instalasi tanpa ZIP**: see [docs/install.md](docs/install.md) for ChatGPT chat prompts, Shared Skill, NPX, npm global, Codex and workspace OTA. Use only one installation route per host.
+
+For ChatGPT chat, copy this prompt into an eligible host with Skill Creator:
+
+```text
+Install skill Kei GitHub dari GitHub:
+https://github.com/danakm564-collab/kei-github
+Use the reviewed skills/kei-github folder on main.
+```
+
+This is a request to the host installer, not a guaranteed built-in command. Verify Installed in Skills. For local Node 22+ / Git installations, direct GitHub package execution (remote pilot):
+
+```bash
+npx github:danakm564-collab/kei-github#main install
+```
+
+Review the source first. Local package installation has passed; direct remote NPX is not yet verified. This does not install into ChatGPT web. Use [the full guide](docs/install.md) for the pinned command, login, troubleshooting and updates.
 
 **OTA pilot (marketplace; no manual ZIP)**
 
@@ -128,6 +146,8 @@ python3 -m unittest discover -s tests -v
 The checks use Python's standard library only and validate source structure, local reference paths, and common credential patterns. They do **not** replace review, secret scanning or live authenticated end-to-end tests. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## Bahasa Indonesia
+
+**[Buka panduan instalasi lengkap tanpa ZIP](docs/install.md)** — melalui chat, Shared Skill, NPX, npm dan Codex.
 
 **OTA tanpa ZIP:** setelah marketplace disetujui, admin workspace ChatGPT yang memiliki fitur impor GitHub dapat memasang dan menyinkronkan paket dari repositori. Pilot lokal menggunakan `codex plugin marketplace add .` dan `codex plugin add kei-github@kei-github-marketplace`. CLI alpha dapat dipakai dari checkout yang sudah ditinjau dengan `node bin/kei-github.mjs install`. Login tetap menggunakan konektor resmi atau `gh`; tidak ada login otomatis. Versi publik npm/ChatGPT dan MCP remote belum tersedia. [Panduan distribusi](docs/distribution.md).
 
