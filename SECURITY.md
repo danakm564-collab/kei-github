@@ -19,3 +19,7 @@ For suspected security vulnerabilities or credential exposure, use the repositor
 ## Build validation
 
 The repository checker flags some common credential patterns and unsupported package structures; it is not a full secret scanner. CI runs on ordinary push/PR events with read-only contents permission and uses no repository secrets. Maintainers should enable native secret scanning, private vulnerability reporting and required reviews as appropriate; no such settings are changed automatically by this project.
+
+## Alpha CLI and marketplace
+
+The installer copies only its bundled skill, stages changes, verifies hashes and retains one previous managed version. It refuses modified/unmanaged installs and symlink destinations. It does not download or execute arbitrary URLs. Package hashes are not publisher authentication; review the package and verify release provenance. Local stdio MCP only reads GitHub through official gh; it is not a hosted or multi-tenant OAuth service. Never expose it over an unauthenticated network. Workspace marketplace access and GitHub repository access are separate; do not treat an imported plugin as permission to use the owner's account.

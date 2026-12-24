@@ -1,0 +1,29 @@
+#!/usr/bin/env node
+import { homedir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { operate } from '../lib/install.mjs';
+import { identity,login,repositories,repoStatus } from '../lib/github.mjs';
+import { serve } from '../lib/mcp.mjs';
+const root=new URL('../',import.meta.url);
+const pkg=JSON.parse(readFileSync(new URL('package.json',root)));
+const [action='help',arg,...extra]=process.argv.slice(2);
+try {
+  if(extra.length || (arg && action!=='status')) throw Error('Unexpected arguments');
+  let result;
+  switch(action) {
+    case 'help': case '--help':
+      console.log('kei-github install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
+      break;
+    case '--version': console.log(pkg.version); break;
+    case 'install': case 'update': case 'rollback': case 'doctor': case 'uninstall':
+      result=operate({home:homedir(),action,source:fileURLToPath(new URL('skills/kei-github',root)),version:pkg.version}); break;
+    case 'mcp': serve(pkg.version); break;
+    case 'login': result=login(); break;
+    case 'whoami': result=identity(); break;
+    case 'repos': result=repositories(); break;
+    case 'status': result=repoStatus(arg); break;
+    default: throw Error('Unknown command; use --help');
+  }
+  if(result!==undefined) console.log(JSON.stringify(result,null,2));
+} catch(e) { console.error('Kei GitHub:',e.message); process.exitCode=1; }

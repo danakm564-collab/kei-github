@@ -17,3 +17,9 @@ jobs:
         run: python3 scripts/validate.py
       - name: Run regression tests
         run: python3 -m unittest discover -s tests -v
+      - name: Verify plugin marketplace and generated skill
+        run: node scripts/build-plugin.mjs --check
+      - name: Run installer and local MCP tests
+        run: node --test tests/*.test.mjs
+      - name: Inspect npm package without publishing
+        run: npm pack --dry-run --ignore-scripts

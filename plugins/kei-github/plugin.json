@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kei-github",
+  "version": "1.1.0-alpha.1",
+  "description": "GitHub engineering coordination, repository audit and verified handoff.",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/kei-github/SKILL.md",
+      "interface": {
+        "displayName": "Kei GitHub",
+        "shortDescription": "Coordinate GitHub projects and verify agent handoffs",
+        "longDescription": "Use your authorized GitHub connection to select projects, check evidence, plan work and coordinate engineering tasks.",
+        "developerName": "Kei GitHub contributors",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read"
+        ],
+        "defaultPrompt": [
+          "Show my authorized GitHub repositories without changing anything."
+        ]
+      }
+    }
+  }
+}

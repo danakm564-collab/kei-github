@@ -1,0 +1,10 @@
+{
+  "name": "kei-github-marketplace",
+  "interface": { "displayName": "Kei GitHub" },
+  "plugins": [
+    {
+      "name": "kei-github",
+      "source": { "source": "local", "path": "./plugins/kei-github" }
+    }
+  ]
+}

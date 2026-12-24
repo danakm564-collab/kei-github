@@ -2,7 +2,7 @@
 
 **Repository-aware AI engineering coordination, from onboarding to verified handoff.**
 
-Kei GitHub is an open Agent Skill for coordinating work across individual GitHub repositories and teams. It resolves the user's authorized account and project, uses current evidence from GitHub, and guides status checks, planning, implementation, reviews, cross-repository integrations and releases. It is not a standalone GitHub App, background service, or credential manager.
+Kei GitHub is an open Agent Skill for coordinating work across individual GitHub repositories and teams. It resolves the user's authorized account and project, uses current evidence from GitHub, and guides status checks, planning, implementation, reviews, cross-repository integrations and releases. The alpha distribution adds a local CLI and marketplace plugin; it is not a hosted GitHub App, background service, or credential manager.
 
 [Installation](#installation) · [First use](#first-use) · [Workflow](#how-it-works) · [Bahasa Indonesia](#bahasa-indonesia)
 
@@ -12,12 +12,35 @@ Kei GitHub is an open Agent Skill for coordinating work across individual GitHub
 
 ### Installation
 
+**OTA pilot (marketplace; no manual ZIP)**
+
+A reviewed checkout containing the marketplace can be registered and installed in supported Codex environments:
+
+```sh
+codex plugin marketplace add .
+codex plugin add kei-github@kei-github-marketplace
+```
+
+For eligible ChatGPT workspaces, an admin can import the marketplace from this GitHub repository and configure sync. A local marketplace installation does not prove live workspace import or public directory availability. See [distribution and pilot runbook](docs/distribution.md) for exact setup, versions, rollback and release gates.
+
+**Kei CLI (alpha; not published)**
+
+From the reviewed source directory with Node 22+:
+
+```sh
+node bin/kei-github.mjs install
+node bin/kei-github.mjs doctor
+```
+
+Use the same command prefix for `update`, `rollback`, `uninstall`, `login`, `whoami`, `repos`, and `status owner/repo`. The CLI installs the bundled version; npm delivery requires approved registry publication. The optional `mcp` command exposes a local, experimental read-only stdio MCP. Do not install a standalone skill as well as the plugin unless duplicate discovery is desired.
+
+
 **GitHub CLI (when your version supports agent skills)**
 
 After a tagged release that contains the skill, install it for your user or current project:
 
 ```sh
-gh skill install danakm564-collab/kei-github kei-github --agent codex --scope user
+gh skill install danakm564-collab/kei-github skills/kei-github --agent codex --scope user
 ```
 
 For a project-local installation, use `--scope project`. Confirm that `gh skill install --help` is available; the command is a preview feature and some CLI versions lack it. Inspect the skill before installing. Use a published tag or commit with `--pin` if you require a fixed version.
@@ -105,6 +128,9 @@ python3 -m unittest discover -s tests -v
 The checks use Python's standard library only and validate source structure, local reference paths, and common credential patterns. They do **not** replace review, secret scanning or live authenticated end-to-end tests. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## Bahasa Indonesia
+
+**OTA tanpa ZIP:** setelah marketplace disetujui, admin workspace ChatGPT yang memiliki fitur impor GitHub dapat memasang dan menyinkronkan paket dari repositori. Pilot lokal menggunakan `codex plugin marketplace add .` dan `codex plugin add kei-github@kei-github-marketplace`. CLI alpha dapat dipakai dari checkout yang sudah ditinjau dengan `node bin/kei-github.mjs install`. Login tetap menggunakan konektor resmi atau `gh`; tidak ada login otomatis. Versi publik npm/ChatGPT dan MCP remote belum tersedia. [Panduan distribusi](docs/distribution.md).
+
 
 Kei GitHub adalah skill universal untuk koordinasi pengembangan repositori GitHub. Pengguna tidak harus memakai akun atau Command Center milik pembuat skill. Pasang skill pada host yang mendukung Agent Skills, hubungkan akun GitHub masing-masing, lalu pilih repositori yang diizinkan. Untuk GitHub CLI yang mendukung `gh skill install`, gunakan perintah instalasi di atas ketika rilis telah tersedia. Jika belum mendukung, gunakan langkah instalasi manual.
 
