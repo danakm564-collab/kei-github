@@ -1,5 +1,7 @@
 # Kei GitHub
 
+[![Install Kei GitHub](docs/install-button.svg)](docs/setup.md)
+
 **Repository-aware AI engineering coordination, from onboarding to verified handoff.**
 
 Kei GitHub is an open Agent Skill for coordinating work across individual GitHub repositories and teams. It resolves the user's authorized account and project, uses current evidence from GitHub, and guides status checks, planning, implementation, reviews, cross-repository integrations and releases. The alpha distribution adds a local CLI and marketplace plugin; it is not a hosted GitHub App, background service, or credential manager.

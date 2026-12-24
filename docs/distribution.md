@@ -47,15 +47,15 @@ Workspace UI availability, admin authorization, remote import, daily sync and cr
 The package name and registry publication have not been verified. Once approved, published and verified, the intended commands are:
 
 ```sh
-npx kei-github@1.1.0-alpha.1 install
-npx kei-github@1.1.0-alpha.1 doctor
+npx kei-github@1.1.0-alpha.2 install
+npx kei-github@1.1.0-alpha.2 doctor
 npx kei-github@<approved-new-version> update
 npx kei-github@<approved-new-version> rollback
 ```
 
 Replace the version placeholder before running; do not use an unreviewed latest version. Before publication, run the same actions with `node bin/kei-github.mjs` from a reviewed checkout. npm is the transport: the CLI installs its own bundled version, not arbitrary remote URLs or scripts. An explicit update uses the version of the invoked executable; there is no silent background updater.
 
-The CLI writes only its user-level standalone skill and its manager state under `~/.agents`. It refuses unmanaged or modified content, checks local content SHA-256, stages updates and preserves one previous version. The hash detects corruption/editing, not authenticity of a publisher; use registry integrity, reviewed commit/release and signed provenance at publication. Recovery from abrupt interruption may require manual inspection of lock, stage, old and previous directories; do not delete them blindly. On disk errors, inspect doctor and preserve files before retrying.
+The standalone installer writes only its user-level standalone skill and its manager state under `~/.agents`. It refuses unmanaged or modified content, checks local content SHA-256, stages updates and preserves one previous version. The hash detects corruption/editing, not authenticity of a publisher; use registry integrity, reviewed commit/release and signed provenance at publication. Recovery from abrupt interruption may require manual inspection of lock, stage, old and previous directories; do not delete them blindly. On disk errors, inspect doctor and preserve files before retrying.
 
 Run `kei-github uninstall` only to remove a managed installation including rollback history. This does not disconnect GitHub or remove host-managed plugins. Manually review local modifications before switching installers.
 

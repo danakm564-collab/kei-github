@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { setup } from '../lib/hosts.mjs';
+import { setup, sync } from '../lib/hosts.mjs';
 import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -53,5 +53,38 @@ test('ChatGPT provides admin settings only and invalid refs never run commands',
   assert.equal(info.source, 'https://github.com/danakm564-collab/kei-github');
   for (const ref of [undefined, 'main', '--help', sha + ';']) {
     assert.throws(() => setup('codex', ref, never), /SHA/);
+  }
+});
+
+test('auto distinguishes missing Codex from configuration errors', () => {
+  const absent = () => { throw Error('missing', {cause: {code:'ENOENT'}}); };
+  assert.equal(setup('auto','--track',absent).installed, false);
+  assert.equal(setup('chatgpt','--track')['Branch, tag, or commit'], 'main');
+  assert.throws(() => setup('auto','--track',() => { throw Error('broken config'); }), /broken config/);
+});
+
+const origin = { sourceType: 'git', source: 'https://github.com/danakm564-collab/kei-github.git' };
+const list = { marketplaces: [{ name: market, root: '/fixture', marketplaceSource: origin }] };
+const active = version => ({ installed: [{ pluginId: id, installed: true, enabled: true, version }] });
+const refreshed = { errors: [], upgradedRoots: ['/fixture'] };
+
+test('refresh only Kei and verify the resulting version', () => {
+  const responses = [list, active('1'), refreshed, active('1'), {}, active('2')];
+  const calls = [];
+  const result = sync(args => { calls.push(args); return JSON.stringify(responses.shift()); });
+  assert.equal(result.version,'2');
+  assert.deepEqual(calls[2], ['marketplace','upgrade',market,'--json']);
+  assert.deepEqual(calls[4], ['add',id]);
+});
+
+test('stop on wrong origin, disabled plugin or failed update', () => {
+  for (const responses of [
+    [{ marketplaces: [{ name: market, marketplaceSource: { ...origin, source:'other' } }] }],
+    [list, { installed: [{...active('1').installed[0],enabled:false}] }],
+    [list, active('1'), { errors:['offline'] }]
+  ]) {
+    const calls = [];
+    assert.throws(() => sync(args => { calls.push(args); return JSON.stringify(responses.shift()); }));
+    assert.equal(calls.some(args => args[0] === 'add'), false);
   }
 });
