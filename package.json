@@ -1,8 +1,9 @@
 {
   "name": "kei-github",
-  "version": "1.1.0-alpha.2",
+  "version": "1.1.0-alpha.3",
   "description": "Portable GitHub agent skill installer and read-only project tools",
   "type": "module",
+  "homepage": "https://github.com/danakm564-collab/kei-github",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/danakm564-collab/kei-github.git" },
   "engines": { "node": ">=22" },

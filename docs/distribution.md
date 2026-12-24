@@ -44,11 +44,11 @@ Workspace UI availability, admin authorization, remote import, daily sync and cr
 
 ## 3. npm CLI and rollback
 
-The package name and registry publication have not been verified. Once approved, published and verified, the intended commands are:
+Verify the release on https://www.npmjs.com/package/kei-github before installation.
 
 ```sh
-npx kei-github@1.1.0-alpha.2 install
-npx kei-github@1.1.0-alpha.2 doctor
+npx kei-github install
+npx kei-github doctor
 npx kei-github@<approved-new-version> update
 npx kei-github@<approved-new-version> rollback
 ```

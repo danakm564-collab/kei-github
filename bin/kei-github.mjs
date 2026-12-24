@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { verifyRegistry, connection } from '../lib/verify.mjs';
 import { spawnSync } from 'node:child_process';
 import { setup, sync } from '../lib/hosts.mjs';
 import { homedir } from 'node:os';
@@ -15,7 +16,7 @@ try {
   let result;
   switch(action) {
     case 'help': case '--help':
-      console.log('kei-github {auto|codex|chatgpt} {SHA|--track} | sync | start | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
+      console.log('kei-github {auto|codex|chatgpt} {SHA|--track} | sync | start | verify | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
       break;
     case '--version': console.log(pkg.version); break;
     case 'sync': result=sync(); break;
@@ -27,8 +28,16 @@ try {
       break;
     }
     case 'auto': case 'codex': case 'chatgpt': result=setup(action,arg); break;
-    case 'install': case 'update': case 'rollback': case 'doctor': case 'uninstall':
-      result=operate({home:homedir(),action,source:fileURLToPath(new URL('skills/kei-github',root)),version:pkg.version}); break;
+    case 'verify': result=verifyRegistry(pkg); break;
+    case 'install': case 'update': case 'rollback': case 'doctor': case 'uninstall': {
+      const identityCheck=['install','update'].includes(action) && process.env.npm_command==='exec'
+        ? verifyRegistry(pkg) : null;
+      result=operate({home:homedir(),action,source:fileURLToPath(new URL('skills/kei-github',root)),version:pkg.version});
+      if (['install','update','doctor'].includes(action)) {
+        result={...result,scope:'local-user',registryCheck:identityCheck,connection:connection()};
+      }
+      break;
+    }
     case 'mcp': serve(pkg.version); break;
     case 'login': result=login(); break;
     case 'whoami': result=identity(); break;

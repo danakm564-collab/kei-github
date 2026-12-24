@@ -61,3 +61,10 @@ test('installer lock prevents concurrent changes',t=>{
  fs.mkdirSync(path.join(home,'.agents/kei-github-manager/lock'));
  assert.throws(()=>command('update'),/active/);
 });
+test('repeat installation checks local edits and preserves files',t=>{
+ const {command,target}=fixture(t);
+ command('install');
+ assert.equal(command('install').unchanged,true);
+ fs.appendFileSync(path.join(target,'SKILL.md'),'local edits');
+ assert.throws(()=>command('install'),/modified/);
+});

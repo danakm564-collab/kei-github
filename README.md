@@ -1,5 +1,11 @@
 # Kei GitHub
 
+```sh
+npx kei-github install
+```
+
+Node.js 22+. Check the npm publisher `danakm`, repository `danakm564-collab/kei-github` and release integrity before running code. The CLI checks registry metadata during NPX installation. It writes a local user skill. ChatGPT account setup requires a host that supports saving personal skills and separate GitHub authorization. Only the host can offer a Connect button.
+
 [![Install Kei GitHub](docs/install-button.svg)](docs/setup.md)
 
 **Repository-aware AI engineering coordination, from onboarding to verified handoff.**
@@ -32,7 +38,7 @@ codex plugin add kei-github@kei-github-marketplace
 
 For eligible ChatGPT workspaces, an admin can import the marketplace from this GitHub repository and configure sync. A local marketplace installation does not prove live workspace import or public directory availability. See [distribution and pilot runbook](docs/distribution.md) for exact setup, versions, rollback and release gates.
 
-**Kei CLI (alpha; not published)**
+**Kei CLI (alpha)**
 
 From the reviewed source directory with Node 22+:
 
@@ -138,7 +144,7 @@ The checks use Python's standard library only and validate source structure, loc
 
 ## Bahasa Indonesia
 
-**OTA tanpa ZIP:** setelah marketplace disetujui, admin workspace ChatGPT yang memiliki fitur impor GitHub dapat memasang dan menyinkronkan paket dari repositori. Pilot lokal menggunakan `codex plugin marketplace add .` dan `codex plugin add kei-github@kei-github-marketplace`. CLI alpha dapat dipakai dari checkout yang sudah ditinjau dengan `node bin/kei-github.mjs install`. Login tetap menggunakan konektor resmi atau `gh`; tidak ada login otomatis. Versi publik npm/ChatGPT dan MCP remote belum tersedia. [Panduan distribusi](docs/distribution.md).
+**OTA tanpa ZIP:** setelah marketplace disetujui, admin workspace ChatGPT yang memiliki fitur impor GitHub dapat memasang dan menyinkronkan paket dari repositori. Pilot lokal menggunakan `codex plugin marketplace add .` dan `codex plugin add kei-github@kei-github-marketplace`. CLI alpha dapat dipakai dari checkout yang sudah ditinjau dengan `node bin/kei-github.mjs install`. Login tetap menggunakan konektor resmi atau `gh`; tidak ada login otomatis. Plugin publik ChatGPT dan MCP remote belum tersedia. [Panduan distribusi](docs/distribution.md).
 
 
 Kei GitHub adalah skill universal untuk koordinasi pengembangan repositori GitHub. Pengguna tidak harus memakai akun atau Command Center milik pembuat skill. Pasang skill pada host yang mendukung Agent Skills, hubungkan akun GitHub masing-masing, lalu pilih repositori yang diizinkan. Untuk GitHub CLI yang mendukung `gh skill install`, gunakan perintah instalasi di atas ketika rilis telah tersedia. Jika belum mendukung, gunakan langkah instalasi manual.
