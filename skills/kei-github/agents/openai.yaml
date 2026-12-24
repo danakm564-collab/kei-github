@@ -1,0 +1,14 @@
+interface:
+  display_name: Kei GitHub
+  short_description: GitHub projects, integrations and agent coordination
+  default_prompt: Use $kei-github to find my authorized GitHub repository, verify
+    shared project context, and carry out the assigned task within its scope.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

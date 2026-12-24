@@ -1,0 +1,123 @@
+# Kei GitHub
+
+**Repository-aware AI engineering coordination, from onboarding to verified handoff.**
+
+Kei GitHub is an open Agent Skill for coordinating work across individual GitHub repositories and teams. It resolves the user's authorized account and project, uses current evidence from GitHub, and guides status checks, planning, implementation, reviews, cross-repository integrations and releases. It is not a standalone GitHub App, background service, or credential manager.
+
+[Installation](#installation) · [First use](#first-use) · [Workflow](#how-it-works) · [Bahasa Indonesia](#bahasa-indonesia)
+
+## Quick start
+
+**Prerequisites:** a host supporting Agent Skills and an authorized GitHub connector, CLI or MCP. The skill does not grant GitHub permissions or perform unattended work.
+
+### Installation
+
+**GitHub CLI (when your version supports agent skills)**
+
+After a tagged release that contains the skill, install it for your user or current project:
+
+```sh
+gh skill install danakm564-collab/kei-github kei-github --agent codex --scope user
+```
+
+For a project-local installation, use `--scope project`. Confirm that `gh skill install --help` is available; the command is a preview feature and some CLI versions lack it. Inspect the skill before installing. Use a published tag or commit with `--pin` if you require a fixed version.
+
+**Manual installation for Codex CLI**
+
+Clone the public source using Git, then copy the skill directory into your user skill directory. Review the source and choose a release or trusted commit first. These commands do not overwrite an existing installation.
+
+Linux/macOS:
+
+```sh
+git clone https://github.com/danakm564-collab/kei-github.git
+mkdir -p "$HOME/.agents/skills"
+test ! -e "$HOME/.agents/skills/kei-github" &&
+  cp -R kei-github/skills/kei-github "$HOME/.agents/skills/kei-github"
+```
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/danakm564-collab/kei-github.git
+$skills = Join-Path $HOME '.agents/skills'
+$target = Join-Path $skills 'kei-github'
+New-Item -ItemType Directory -Force $skills | Out-Null
+if (Test-Path $target) { throw 'Kei GitHub is already installed; review before replacing.' }
+Copy-Item -Recurse '.\kei-github\skills\kei-github' $target
+```
+
+For project-only installation, copy the same skill folder into the project's `.agents/skills/` directory. Start a new agent session to discover a newly added skill if needed. Other Agent Skills hosts may use different locations or import mechanisms.
+
+**ChatGPT / supported Skills UI**
+
+Use your host's supported Skills import or share mechanism to add the complete `skills/kei-github` directory, if available. In a host supporting a shared skill link, install the shared skill and invoke it by name. The public source alone does not put a skill in every ChatGPT installation or plugin directory. Use the official GitHub integration/connection flow in that host when available. A chat prompt such as “install Kei GitHub from this repository” is a request to use the host installer, not a universal built-in command.
+
+Documentation: [Agent Skills](https://agentskills.io/), [OpenAI skill guide](https://learn.chatgpt.com/docs/build-skills), [GitHub CLI skill install](https://cli.github.com/manual/gh_skill_install).
+
+### First use
+
+1. Connect GitHub through your host's official integration. For an authorized terminal environment using GitHub CLI, run `gh auth login` interactively if needed, then `gh auth status`. Never paste a password or access token into chat.
+2. Invoke Kei GitHub. In a compatible host, use `$kei-github` or select/tag its skill name. Explicitly identify a repository or ask for accessible choices.
+3. Start with a read-only status check. Confirm the authenticated account, permissions, repository, relevant branch and evidence.
+4. Optionally select an existing private coordination hub. A single repository works without any hub. Persist a preferred project only on explicit request using an authorized private registry.
+5. Assign a scoped task. Review changes, checks and approvals before merging or releasing.
+
+Example prompts:
+
+- “Use $kei-github to list my accessible repositories; do not change anything.”
+- “Use $kei-github to audit owner/project PR #42. Check the head SHA, CI and reviews. Do not post a review.”
+- “Use $kei-github to select owner/project as my active project in this conversation.”
+- “Use $kei-github to implement the assigned login fix on a separate branch. Open a PR after checks; don't merge.”
+- “Use $kei-github to map integration dependencies across owner/web and owner/api; report contract changes.”
+
+### How it works
+
+| Mode | Typical behavior |
+|---|---|
+| Setup / status | Verify account, repository and context; no unsolicited writes |
+| Audit / plan | Gather evidence or propose scoped work |
+| Implement | Track authorized task, check claims, isolated branch, test, reviewable PR |
+| Integration | Verify contracts and per-repository dependencies, compatibility and rollout order |
+| Merge / release | Explicit current scope-specific approval and actual release verification |
+
+For a shared team, use a private coordination repository (optional) containing project registry, decisions and tracking issues. The public source does not store the user's private memory. Issue claims are advisory, not locks; dashboards summarize state and do not run agents. Different agents must each authenticate and have the required access. A successful preview or mergeable PR is not proof of successful CI or a production release.
+
+## Repository layout
+
+```text
+skills/kei-github/
+  SKILL.md
+  agents/openai.yaml
+  assets/icon.svg
+  references/coordination.md
+scripts/validate.py
+tests/
+.github/workflows/validate.yml
+```
+
+## Validate and contribute
+
+```sh
+python3 scripts/validate.py
+python3 -m unittest discover -s tests -v
+```
+
+The checks use Python's standard library only and validate source structure, local reference paths, and common credential patterns. They do **not** replace review, secret scanning or live authenticated end-to-end tests. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## Bahasa Indonesia
+
+Kei GitHub adalah skill universal untuk koordinasi pengembangan repositori GitHub. Pengguna tidak harus memakai akun atau Command Center milik pembuat skill. Pasang skill pada host yang mendukung Agent Skills, hubungkan akun GitHub masing-masing, lalu pilih repositori yang diizinkan. Untuk GitHub CLI yang mendukung `gh skill install`, gunakan perintah instalasi di atas ketika rilis telah tersedia. Jika belum mendukung, gunakan langkah instalasi manual.
+
+Contoh setelah instalasi:
+
+- “@Kei GitHub tampilkan repo saya, jangan ubah apa pun.”
+- “@Kei GitHub gunakan owner/nama-repo sebagai proyek aktif.”
+- “@Kei GitHub audit PR #42 di owner/nama-repo.”
+- “@Kei GitHub lanjutkan tugas terverifikasi terakhir yang relevan.”
+- “@Kei GitHub integrasikan frontend dan backend dengan pengujian kontrak yang jelas.”
+
+Tag/nama panggilan tergantung pada host. Skill tidak bisa menjamin login otomatis, sinkronisasi seluruh chat, eksekusi agen latar belakang, atau izin tulis. Semua akses tetap mengikuti autentikasi GitHub pengguna masing-masing. Gunakan hub privat opsional untuk keputusan, progres, klaim kerja dan serah terima antaragen. Jangan terbitkan informasi proyek privat ke repo publik. Merge dan deployment produksi memerlukan persetujuan eksplisit untuk lingkup yang tepat.
+
+## License
+
+[MIT](LICENSE). Kei GitHub is community-maintained source and is not an official GitHub or OpenAI service.
