@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {resolveCode,select,transition,save} from '../lib/tasks.mjs';
-const issue=(n,body='',priority='p1')=>({number:n,title:'[KK-00'+n+'] Example',state:'open',labels:[{name:'ready'},{name:priority}],body});
+const issue=(n,body='',priority='p1')=>({number:n,title:'[KK-00'+n+'] Example',state:'open',assignees:[],labels:[{name:'ready'},{name:priority}],body});
 const initial={schema:1,revision:'zero',claims:[]};
 const item=select([issue(1,'Scope: src')],[],'KK-001');
 test('same login, two sessions reading one revision yield one owner',()=>{
