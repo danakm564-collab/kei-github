@@ -184,3 +184,9 @@ Gunakan `task next OWNER/REPO` untuk mengambil satu tugas prioritas. CLI mengelo
 Panduan dipilih sesuai tugas. Untuk menelusuri perubahan lokal gunakan `kei-github delta BASE_SHA HEAD_SHA` dengan dua SHA commit lengkap. Periksa juga perubahan yang belum di-commit. Hasil JSON CLI ringkas secara default. Tambahkan `--pretty` sebelum subperintah untuk indentasi. Pemeriksaan izin, klaim, kriteria penerimaan dan tes wajib tetap berjalan.
 
 Untuk mengukur token instruksi, siapkan folder skill dari commit `da89f8ceaf7e1bf581b73d4c9d2ba9bcaa2e5104`, pasang gpt-tokenizer@4.1.2 di direktori sementara dan jalankan `NODE_PATH=/path/to/node_modules node scripts/measure-context.cjs /path/to/old/skills/kei-github`. Lima skenario memuat setiap panduan yang relevan sekali. Hasil ini tidak mencakup percakapan, penalaran, keluaran alat atau biaya akun.
+
+### Pemeriksaan cepat mulai 1.1.0-alpha.6
+
+Gunakan `kei-github task plan OWNER/REPO` untuk membaca antrean tanpa menulis. Memerlukan akses proyek dan ledger yang sudah diinisialisasi. `queued` menghitung label ready. `checkFirst` menunjukkan kandidat untuk diperiksa lebih lanjut. `inspectDependencies` mengurutkan prasyarat berdasarkan jumlah tugas antrean yang menunggu langsung. `cycles` menandai siklus antar-Issue terbuka berkode. `rows` menjelaskan penghambat. Periksa komentar, basis kerja, kontrak dan izin secara terpisah.
+
+Gunakan repo eksplisit jika telah diketahui agar tidak memindai akun. Saat mengambil tugas, prasyarat harus ditutup sebagai completed dan bebas klaim. Teks STOP atau HOLD dalam deskripsi memerlukan rekonsiliasi yang sah. Jangan menghapus peringatan untuk memaksa tugas berjalan. Tanpa scope valid, klaim lama tetap memakai kunci seluruh repo dan planner meminta pemeriksaan scope. Revisi ledger lain dapat diterima setelah entri sendiri terbukti sama dan bebas konflik. Jangan mulai kerja tanpa pemeriksaan langsung setelah klaim. Klien lama perlu diperbarui untuk menerapkan aturan baru.

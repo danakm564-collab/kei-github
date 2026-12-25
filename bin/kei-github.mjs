@@ -21,7 +21,7 @@ try {
   let result;
   switch(action) {
     case 'help': case '--help':
-      console.log('kei-github [--pretty] delta BASE_SHA HEAD_SHA | task init|list|next|claim|heartbeat|release owner/repo [CODE] [SESSION] | {auto|codex|chatgpt} {SHA|--track} | sync | start | verify | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
+      console.log('kei-github [--pretty] delta BASE_SHA HEAD_SHA | task init|list|plan|next|claim|heartbeat|release owner/repo [CODE] [SESSION] | {auto|codex|chatgpt} {SHA|--track} | sync | start | verify | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
       break;
     case 'delta': result=delta(arg,extra[0]); break;
     case 'task': result=runTask(args.slice(1)); break;
