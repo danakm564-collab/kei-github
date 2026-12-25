@@ -21,7 +21,7 @@ test('ambiguous codes, missing ready label, blocked and assigned tasks stop',()=
   assert.throws(()=>select([{...issue(1),...patch}],[],'KK-001'));
 });
 test('priority, dependencies and deterministic ordering',()=>{
- const tasks=[issue(3,'Depends-on: #8','p0'),issue(2),issue(1)];
+ const tasks=[issue(3,'Scope: src/3\nDepends-on: #8','p0'),issue(2,'Scope: src/2'),issue(1,'Scope: src/1')];
  assert.equal(select(tasks,[],null,()=>false).issue,1);
  assert.equal(select(tasks,[],null,n=>n==='8').issue,3);
 });
