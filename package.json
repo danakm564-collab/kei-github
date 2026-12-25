@@ -1,6 +1,6 @@
 {
   "name": "kei-github",
-  "version": "1.1.0-alpha.6",
+  "version": "1.1.0-alpha.7",
   "description": "Portable GitHub agent skill installer and shared task coordination",
   "type": "module",
   "homepage": "https://github.com/danakm564-collab/kei-github",
