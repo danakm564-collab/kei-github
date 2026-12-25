@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {delta} from '../lib/delta.mjs';
 import {runTask} from '../lib/tasks.mjs';
 import { verifyRegistry, connection } from '../lib/verify.mjs';
 import { spawnSync } from 'node:child_process';
@@ -11,15 +12,19 @@ import { identity,login,repositories,repoStatus } from '../lib/github.mjs';
 import { serve } from '../lib/mcp.mjs';
 const root=new URL('../',import.meta.url);
 const pkg=JSON.parse(readFileSync(new URL('package.json',root)));
-const [action='help',arg,...extra]=process.argv.slice(2);
+const args=process.argv.slice(2);
+const pretty=args[0]==='--pretty';
+if(pretty) args.shift();
+const [action='help',arg,...extra]=args;
 try {
-  if(action!=='task' && (extra.length || (arg && !['status','auto','codex','chatgpt'].includes(action)))) throw Error('Unexpected arguments');
+  if(action==='delta' ? extra.length!==1 : action!=='task' && (extra.length || (arg && !['status','auto','codex','chatgpt'].includes(action)))) throw Error('Unexpected arguments');
   let result;
   switch(action) {
     case 'help': case '--help':
-      console.log('kei-github task init|list|next|claim|heartbeat|release owner/repo [CODE] [SESSION] | {auto|codex|chatgpt} {SHA|--track} | sync | start | verify | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
+      console.log('kei-github [--pretty] delta BASE_SHA HEAD_SHA | task init|list|next|claim|heartbeat|release owner/repo [CODE] [SESSION] | {auto|codex|chatgpt} {SHA|--track} | sync | start | verify | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
       break;
-    case 'task': result=runTask(process.argv.slice(3)); break;
+    case 'delta': result=delta(arg,extra[0]); break;
+    case 'task': result=runTask(args.slice(1)); break;
     case '--version': console.log(pkg.version); break;
     case 'sync': result=sync(); break;
     case 'start': {
@@ -47,5 +52,5 @@ try {
     case 'status': result=repoStatus(arg); break;
     default: throw Error('Unknown command; use --help');
   }
-  if(result!==undefined) console.log(JSON.stringify(result,null,2));
+  if(result!==undefined) console.log(JSON.stringify(result,null,pretty?2:0));
 } catch(e) { console.error('Kei GitHub:',e.message); process.exitCode=1; }

@@ -178,3 +178,9 @@ npx kei-github task release OWNER/REPO KK-001 SESSION
 ```
 
 Gunakan `task next OWNER/REPO` untuk mengambil satu tugas prioritas. CLI mengelola klaim, agen mengerjakan tugas. Pencarian lintas banyak repo bisa terkena batas GitHub. Gunakan `task claim OWNER/REPO KK-001` jika perlu. Semua sesi harus mengikuti [protokol yang sama](skills/kei-github/references/coordination.md#shared-task-protocol). Klaim disimpan pada branch kei/claims dan terlihat sesuai akses repo. Jangan masukkan rahasia. Periksa pemicu CI sebelum inisialisasi. ID sesi membantu koordinasi dan tidak membatasi izin pengguna lain. Sesi lama ditandai setelah dua jam, pengambilalihan perlu serah terima atau konfirmasi pemilik.
+
+## Mode hemat token (default sejak 1.1.0-alpha.5)
+
+Panduan dipilih sesuai tugas. Untuk menelusuri perubahan lokal gunakan `kei-github delta BASE_SHA HEAD_SHA` dengan dua SHA commit lengkap. Periksa juga perubahan yang belum di-commit. Hasil JSON CLI ringkas secara default. Tambahkan `--pretty` sebelum subperintah untuk indentasi. Pemeriksaan izin, klaim, kriteria penerimaan dan tes wajib tetap berjalan.
+
+Untuk mengukur token instruksi, siapkan folder skill dari commit `da89f8ceaf7e1bf581b73d4c9d2ba9bcaa2e5104`, pasang gpt-tokenizer@4.1.2 di direktori sementara dan jalankan `NODE_PATH=/path/to/node_modules node scripts/measure-context.cjs /path/to/old/skills/kei-github`. Lima skenario memuat setiap panduan yang relevan sekali. Hasil ini tidak mencakup percakapan, penalaran, keluaran alat atau biaya akun.
