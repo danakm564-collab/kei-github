@@ -1,0 +1,12 @@
+# Shared task ledger
+
+The existing schema-1 ledger remains the single compare-and-set authority. Historical wildcard locks continue to block all scopes; new wildcard, missing or unsafe paths cannot be claimed.
+
+- Each claim/release operation has a stable receipt derived from action, task code and session; explicit operation IDs support replay across process restarts. Heartbeats without an explicit ID are new operations. Use a fresh ID for each intended heartbeat, but reuse that exact ID when retrying an ambiguous result.
+- Receipts record hashed request identity, including selected issue, scope and typed dependency requirements for claims. A receipt never recreates a released claim. An idempotent replay verifies the current ledger and current session/claim fingerprint, including the dependency baseline, before reporting success.
+- The GitHub adapter must use a conditional file SHA write, and classify only documented compare-and-set conflicts as definite conflicts. An unknown timeout can be acknowledged only when the durable receipt and postcondition are present; otherwise stop and inspect ledger/history before retrying. A successful API response with missing receipt is also unconfirmed.
+- Definite peer-only conflicts receive at most 12 attempts with bounded exponential jitter (8–216 ms between attempts). Claim retries require current scheduler, issue, dependency and gate revalidation. A release or heartbeat cannot retry after the target claim changes. A newly changed dependency baseline invalidates an older approval.
+- Dependency requirements survive claim release. Only the selected task's baseline changes on claim; peer records survive CAS retry. Requirements may be added; removal or change of a kind requires verified project-owner approval for the exact prior and proposed requirements.
+- Schema-1 ledgers lacking receipts or dependency baselines are compatible. The receipt cap is 4,000 records: when exhausted, stop new mutations and plan a reviewed migration/archival approach; never discard idempotency evidence silently. The ledger is concurrency control among authorized collaborators, not a security boundary against a malicious writer.
+
+The simulation tests model the worst initial contention: 2/5/10 independent agents read one SHA, then perform writes in an interleaved serialized CAS store. Initial stale conflicts are 1/4/9; all independent claims ultimately succeed and overlapping claims remain excluded. This is simulated CAS, not a live multi-account GitHub test.

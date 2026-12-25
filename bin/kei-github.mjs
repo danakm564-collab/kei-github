@@ -22,7 +22,7 @@ try {
   let result;
   switch(action) {
     case 'help': case '--help':
-      console.log('kei-github [--pretty] delta BASE_SHA HEAD_SHA | task init|list|plan|next|claim|heartbeat|release owner/repo [CODE] [SESSION] | {auto|codex|chatgpt} {SHA|--track} | sync | start | verify | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
+      console.log('kei-github [--pretty] delta BASE_SHA HEAD_SHA | task init|list|plan|status|next|claim|heartbeat|release owner/repo [CODE] [SESSION] [--full] [--operation ID] | task index list|set PREFIX OWNER/REPO|remove PREFIX | {auto|codex|chatgpt} {SHA|--track} | sync | start | verify | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
       console.log('kei-github '+recoveryUsage);
       break;
     case 'delta': result=delta(arg,extra[0]); break;
