@@ -177,7 +177,7 @@ npx kei-github task heartbeat OWNER/REPO KK-001 SESSION
 npx kei-github task release OWNER/REPO KK-001 SESSION
 ```
 
-Gunakan `task next OWNER/REPO` untuk mengambil satu tugas prioritas. CLI mengelola klaim, agen mengerjakan tugas. Pencarian lintas banyak repo bisa terkena batas GitHub. Gunakan `task claim OWNER/REPO KK-001` jika perlu. Semua sesi harus mengikuti [protokol yang sama](skills/kei-github/references/coordination.md#shared-task-protocol). Klaim disimpan pada branch kei/claims dan terlihat sesuai akses repo. Jangan masukkan rahasia. Periksa pemicu CI sebelum inisialisasi. ID sesi membantu koordinasi dan tidak membatasi izin pengguna lain. Sesi lama ditandai setelah dua jam, pengambilalihan perlu serah terima atau konfirmasi pemilik.
+Gunakan `task next OWNER/REPO` untuk mengambil satu tugas prioritas. CLI mengelola klaim, agen mengerjakan tugas. Pencarian lintas banyak repo bisa terkena batas GitHub. Gunakan `task claim OWNER/REPO KK-001` jika perlu. Semua sesi harus mengikuti [protokol yang sama](skills/kei-github/references/tasks.md). Klaim disimpan pada branch kei/claims dan terlihat sesuai akses repo. Jangan masukkan rahasia. Periksa pemicu CI sebelum inisialisasi. ID sesi membantu koordinasi dan tidak membatasi izin pengguna lain. Dua jam hanya penanda untuk pemeriksaan. Pemulihan oleh pemilik tidak memiliki waktu tunggu minimum.
 
 ## Mode hemat token (default sejak 1.1.0-alpha.5)
 
@@ -190,3 +190,16 @@ Untuk mengukur token instruksi, siapkan folder skill dari commit `da89f8ceaf7e1b
 Gunakan `kei-github task plan OWNER/REPO` untuk membaca antrean tanpa menulis. Memerlukan akses proyek dan ledger yang sudah diinisialisasi. `queued` menghitung label ready. `checkFirst` menunjukkan kandidat untuk diperiksa lebih lanjut. `inspectDependencies` mengurutkan prasyarat berdasarkan jumlah tugas antrean yang menunggu langsung. `cycles` menandai siklus antar-Issue terbuka berkode. `rows` menjelaskan penghambat. Periksa komentar, basis kerja, kontrak dan izin secara terpisah.
 
 Gunakan repo eksplisit jika telah diketahui agar tidak memindai akun. Saat mengambil tugas, prasyarat harus ditutup sebagai completed dan bebas klaim. Teks STOP atau HOLD dalam deskripsi memerlukan rekonsiliasi yang sah. Jangan menghapus peringatan untuk memaksa tugas berjalan. Tanpa scope valid, klaim lama tetap memakai kunci seluruh repo dan planner meminta pemeriksaan scope. Revisi ledger lain dapat diterima setelah entri sendiri terbukti sama dan bebas konflik. Jangan mulai kerja tanpa pemeriksaan langsung setelah klaim. Klien lama perlu diperbarui untuk menerapkan aturan baru.
+
+### Pemulihan klaim mulai 1.1.0-alpha.7
+
+Pemilik repo pribadi atau pemilik organisasi yang aktif dengan akses tulis dapat melepas klaim segera setelah memastikan sesi tersebut berhenti dan mengizinkan pelepasan. Dua jam hanya pengingat. Usia klaim tidak memberi izin. Gunakan akun pemilik yang terautentikasi melalui GitHub CLI.
+
+```bash
+npx kei-github@latest task recover OWNER/REPO KK-001
+npx kei-github@latest task recover OWNER/REPO KK-001 SESSION LEDGER_SHA --confirm-stopped --approve-release
+```
+
+Perintah pertama hanya membaca. Cocokkan Issue, aktivitas branch, PR, komentar, commit dan hasil terakhir sebelum menyetujui. Untuk perintah kedua ganti SESSION dan LEDGER_SHA dengan session dan ledgerSha dari hasil pertama. Kedua opsi menyatakan konfirmasi berhenti dan izin pemilik. Program tidak dapat mendeteksi sendiri apakah sesi ChatGPT sudah berhenti. Jika data berubah atau hasil belum pasti, periksa ulang dan jangan mengulang otomatis.
+
+Pemulihan hanya melepas klaim. Tugas tetap memerlukan pemeriksaan dan klaim baru jika akan dilanjutkan. Gunakan release biasa hanya untuk sesi sendiri. Ini protokol kerja sama. Pengguna yang bisa menulis langsung ke branch ledger tetap dapat mengubahnya di luar CLI.

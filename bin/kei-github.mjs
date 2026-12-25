@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {delta} from '../lib/delta.mjs';
+import {recoveryUsage} from '../lib/recover.mjs';
 import {runTask} from '../lib/tasks.mjs';
 import { verifyRegistry, connection } from '../lib/verify.mjs';
 import { spawnSync } from 'node:child_process';
@@ -22,6 +23,7 @@ try {
   switch(action) {
     case 'help': case '--help':
       console.log('kei-github [--pretty] delta BASE_SHA HEAD_SHA | task init|list|plan|next|claim|heartbeat|release owner/repo [CODE] [SESSION] | {auto|codex|chatgpt} {SHA|--track} | sync | start | verify | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
+      console.log('kei-github '+recoveryUsage);
       break;
     case 'delta': result=delta(arg,extra[0]); break;
     case 'task': result=runTask(args.slice(1)); break;
