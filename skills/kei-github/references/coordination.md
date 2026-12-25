@@ -26,25 +26,6 @@ Optional, opt-in private preference registry: a row per authenticated login with
 
 Do not create or change the user's hub on invocation alone. A board is optional; Issues remain durable records. If a hub is unavailable, explain standalone tracking in the selected repo or pause conflicting writes.
 
-## Task claim (implementation only)
-
-```text
-Repository:
-Issue:
-Goal:
-Acceptance criteria:
-Session ID:
-Role:
-Time (with zone):
-Scope / files:
-Base ref + SHA:
-Planned work branch:
-Dependencies / related Issues:
-Claim state: active / handed off / released
-```
-
-Read all relevant comments before and after claiming. If another active overlapping claim preceded yours, stop and agree on a split/specific handoff. Claims are comments, not exclusive locks. Do not use the age of a claim alone as permission to take over.
-
 ## Integration impact matrix
 
 One entry per affected repository or service:
@@ -84,11 +65,3 @@ Memory update evidence (or not applicable / failed):
 ```
 
 Attach evidence links from GitHub with secrets removed. Distinguish previous agent reports from your own evidence. If nothing was changed or claimed, say so.
-
-## First-run read-only acceptance checks
-
-- Authenticated account is confirmed by GitHub, or a connection blocker is reported.
-- Repository is verified as explicitly selected or unambiguously resolved; similar names are not guessed.
-- Coordination hub is verified/private or declared absent/inaccessible.
-- Branch and relevant Issue/PR status are retrieved from the current repo; absent CI is described as absent.
-- No comments, issues, branches, commits, permission changes or deployments happen from bare invocation or audit.

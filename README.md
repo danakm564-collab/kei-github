@@ -1,5 +1,13 @@
 # Kei GitHub
 
+```sh
+npx kei-github install
+```
+
+Node.js 22+. Check the npm publisher `danakm`, repository `danakm564-collab/kei-github` and release integrity before running code. The CLI checks registry metadata during NPX installation. It writes a local user skill. ChatGPT account setup requires a host that supports saving personal skills and separate GitHub authorization. Only the host can offer a Connect button.
+
+[![Install Kei GitHub](docs/install-button.svg)](docs/setup.md)
+
 **Repository-aware AI engineering coordination, from onboarding to verified handoff.**
 
 Kei GitHub is an open Agent Skill for coordinating work across individual GitHub repositories and teams. It resolves the user's authorized account and project, uses current evidence from GitHub, and guides status checks, planning, implementation, reviews, cross-repository integrations and releases. The alpha distribution adds a local CLI and marketplace plugin; it is not a hosted GitHub App, background service, or credential manager.
@@ -12,6 +20,13 @@ Kei GitHub is an open Agent Skill for coordinating work across individual GitHub
 
 ### Installation
 
+**Tanpa ZIP · pilih satu tujuan**
+
+Gunakan Node.js 22+, Git, dan SHA lengkap dari commit yang sudah ditinjau dan memuat perintah ini. Ganti kedua `SHA` dengan nilai yang sama. Jalankan hanya perintah untuk tujuanmu.
+
+- **Codex** — `npx github:danakm564-collab/kei-github#SHA codex SHA` mendaftarkan marketplace, memasang plugin, lalu memeriksa status aktif. Memerlukan Codex CLI dengan dukungan plugin dan keluaran JSON. Tidak memerlukan `gh skill`.
+- **ChatGPT** — `npx github:danakm564-collab/kei-github#SHA chatgpt SHA` hanya menampilkan pengaturan impor. Admin workspace yang mendukung impor bisa langsung membuka **Admin → Plugins → Add → Import marketplace**, mengisi Source dengan `https://github.com/danakm564-collab/kei-github`, membiarkan Path kosong, dan memasukkan SHA tersebut. Setelah admin memberikan akses, pilih Kei GitHub di Plugins. [Panduan admin](docs/distribution.md#2-workspace-pilot-ota-admin-action).
+
 **OTA pilot (marketplace; no manual ZIP)**
 
 A reviewed checkout containing the marketplace can be registered and installed in supported Codex environments:
@@ -23,7 +38,7 @@ codex plugin add kei-github@kei-github-marketplace
 
 For eligible ChatGPT workspaces, an admin can import the marketplace from this GitHub repository and configure sync. A local marketplace installation does not prove live workspace import or public directory availability. See [distribution and pilot runbook](docs/distribution.md) for exact setup, versions, rollback and release gates.
 
-**Kei CLI (alpha; not published)**
+**Kei CLI (alpha)**
 
 From the reviewed source directory with Node 22+:
 
@@ -129,7 +144,7 @@ The checks use Python's standard library only and validate source structure, loc
 
 ## Bahasa Indonesia
 
-**OTA tanpa ZIP:** setelah marketplace disetujui, admin workspace ChatGPT yang memiliki fitur impor GitHub dapat memasang dan menyinkronkan paket dari repositori. Pilot lokal menggunakan `codex plugin marketplace add .` dan `codex plugin add kei-github@kei-github-marketplace`. CLI alpha dapat dipakai dari checkout yang sudah ditinjau dengan `node bin/kei-github.mjs install`. Login tetap menggunakan konektor resmi atau `gh`; tidak ada login otomatis. Versi publik npm/ChatGPT dan MCP remote belum tersedia. [Panduan distribusi](docs/distribution.md).
+**OTA tanpa ZIP:** setelah marketplace disetujui, admin workspace ChatGPT yang memiliki fitur impor GitHub dapat memasang dan menyinkronkan paket dari repositori. Pilot lokal menggunakan `codex plugin marketplace add .` dan `codex plugin add kei-github@kei-github-marketplace`. CLI alpha dapat dipakai dari checkout yang sudah ditinjau dengan `node bin/kei-github.mjs install`. Login tetap menggunakan konektor resmi atau `gh`; tidak ada login otomatis. Plugin publik ChatGPT dan MCP remote belum tersedia. [Panduan distribusi](docs/distribution.md).
 
 
 Kei GitHub adalah skill universal untuk koordinasi pengembangan repositori GitHub. Pengguna tidak harus memakai akun atau Command Center milik pembuat skill. Pasang skill pada host yang mendukung Agent Skills, hubungkan akun GitHub masing-masing, lalu pilih repositori yang diizinkan. Untuk GitHub CLI yang mendukung `gh skill install`, gunakan perintah instalasi di atas ketika rilis telah tersedia. Jika belum mendukung, gunakan langkah instalasi manual.
@@ -147,3 +162,25 @@ Tag/nama panggilan tergantung pada host. Skill tidak bisa menjamin login otomati
 ## License
 
 [MIT](LICENSE). Kei GitHub is community-maintained source and is not an official GitHub or OpenAI service.
+
+## Tugas lintas akun
+
+Ketik **kerjakan KK-001** pada chat yang sudah mengaktifkan Kei GitHub. Gunakan judul Issue seperti `[KK-001] Perbaiki navigasi`, label `ready`, prioritas opsional `p0` hingga `p3`, serta baris `Scope: src/nav, tests/nav` dan `Depends-on: #12` jika diperlukan. Kode harus unik. Semua akun perlu izin tulis pada repo yang sama. Untuk pembaruan dari versi lama, gunakan `npx kei-github@latest update`.
+
+CLI memerlukan GitHub CLI terautentikasi. Ganti OWNER/REPO dan SESSION dengan nilai yang sesuai.
+
+```sh
+npx kei-github task init OWNER/REPO
+npx kei-github task claim KK-001
+npx kei-github task list OWNER/REPO
+npx kei-github task heartbeat OWNER/REPO KK-001 SESSION
+npx kei-github task release OWNER/REPO KK-001 SESSION
+```
+
+Gunakan `task next OWNER/REPO` untuk mengambil satu tugas prioritas. CLI mengelola klaim, agen mengerjakan tugas. Pencarian lintas banyak repo bisa terkena batas GitHub. Gunakan `task claim OWNER/REPO KK-001` jika perlu. Semua sesi harus mengikuti [protokol yang sama](skills/kei-github/references/coordination.md#shared-task-protocol). Klaim disimpan pada branch kei/claims dan terlihat sesuai akses repo. Jangan masukkan rahasia. Periksa pemicu CI sebelum inisialisasi. ID sesi membantu koordinasi dan tidak membatasi izin pengguna lain. Sesi lama ditandai setelah dua jam, pengambilalihan perlu serah terima atau konfirmasi pemilik.
+
+## Mode hemat token (default sejak 1.1.0-alpha.5)
+
+Panduan dipilih sesuai tugas. Untuk menelusuri perubahan lokal gunakan `kei-github delta BASE_SHA HEAD_SHA` dengan dua SHA commit lengkap. Periksa juga perubahan yang belum di-commit. Hasil JSON CLI ringkas secara default. Tambahkan `--pretty` sebelum subperintah untuk indentasi. Pemeriksaan izin, klaim, kriteria penerimaan dan tes wajib tetap berjalan.
+
+Untuk mengukur token instruksi, siapkan folder skill dari commit `da89f8ceaf7e1bf581b73d4c9d2ba9bcaa2e5104`, pasang gpt-tokenizer@4.1.2 di direktori sementara dan jalankan `NODE_PATH=/path/to/node_modules node scripts/measure-context.cjs /path/to/old/skills/kei-github`. Lima skenario memuat setiap panduan yang relevan sekali. Hasil ini tidak mencakup percakapan, penalaran, keluaran alat atau biaya akun.

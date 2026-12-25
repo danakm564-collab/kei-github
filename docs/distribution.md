@@ -2,6 +2,15 @@
 
 Status: alpha source candidate. The code does not publish, deploy or create a GitHub App. The canonical skill remains `skills/kei-github/`. The generated plugin is checked byte-for-byte against it. Do not install both the standalone skill and the bundled plugin into the same host if duplicate skill discovery is undesirable.
 
+## One-command setup from a reviewed checkout
+
+With Node 22+ and Git, run one command from the repository root:
+
+- Codex (Bash): `node bin/kei-github.mjs codex "$(git rev-parse HEAD)"`. This registers the public GitHub marketplace at the specified commit and verifies plugin activation via Codex CLI. The commit must be available upstream. Use a CLI with `plugin marketplace list --json`, `plugin marketplace add --ref` and `plugin list --json`.
+- ChatGPT (Bash): `node bin/kei-github.mjs chatgpt "$(git rev-parse HEAD)"`. This prints the admin import fields offline. Follow section 2 to complete the import. A pinned commit stays fixed until an admin changes the ref.
+
+Choose one installation per host. The Codex command stops if it finds the standalone user skill or an existing marketplace. If registration succeeds but installation fails, inspect `codex plugin marketplace list --json` and verify the source and configured ref before retrying only `codex plugin add kei-github@kei-github-marketplace`. Check `codex plugin list --marketplace kei-github-marketplace --json` for the enabled plugin. The standalone CLI doctor only reports the standalone skill.
+
 ## 1. Review and local pilot (no remote changes)
 
 - Use a reviewed Git commit of this repository. Do not follow an unreviewed development branch in a shared workspace.
@@ -35,18 +44,18 @@ Workspace UI availability, admin authorization, remote import, daily sync and cr
 
 ## 3. npm CLI and rollback
 
-The package name and registry publication have not been verified. Once approved, published and verified, the intended commands are:
+Verify the release on https://www.npmjs.com/package/kei-github before installation.
 
 ```sh
-npx kei-github@1.1.0-alpha.1 install
-npx kei-github@1.1.0-alpha.1 doctor
+npx kei-github install
+npx kei-github doctor
 npx kei-github@<approved-new-version> update
 npx kei-github@<approved-new-version> rollback
 ```
 
 Replace the version placeholder before running; do not use an unreviewed latest version. Before publication, run the same actions with `node bin/kei-github.mjs` from a reviewed checkout. npm is the transport: the CLI installs its own bundled version, not arbitrary remote URLs or scripts. An explicit update uses the version of the invoked executable; there is no silent background updater.
 
-The CLI writes only its user-level standalone skill and its manager state under `~/.agents`. It refuses unmanaged or modified content, checks local content SHA-256, stages updates and preserves one previous version. The hash detects corruption/editing, not authenticity of a publisher; use registry integrity, reviewed commit/release and signed provenance at publication. Recovery from abrupt interruption may require manual inspection of lock, stage, old and previous directories; do not delete them blindly. On disk errors, inspect doctor and preserve files before retrying.
+The standalone installer writes only its user-level standalone skill and its manager state under `~/.agents`. It refuses unmanaged or modified content, checks local content SHA-256, stages updates and preserves one previous version. The hash detects corruption/editing, not authenticity of a publisher; use registry integrity, reviewed commit/release and signed provenance at publication. Recovery from abrupt interruption may require manual inspection of lock, stage, old and previous directories; do not delete them blindly. On disk errors, inspect doctor and preserve files before retrying.
 
 Run `kei-github uninstall` only to remove a managed installation including rollback history. This does not disconnect GitHub or remove host-managed plugins. Manually review local modifications before switching installers.
 

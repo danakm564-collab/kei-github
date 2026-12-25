@@ -15,7 +15,9 @@ const manifest = {
     onboardingSkill: './skills/kei-github/SKILL.md',
     interface: {
       displayName: 'Kei GitHub',
-      shortDescription: 'Coordinate GitHub projects and verify agent handoffs',
+      shortDescription: 'Coordinate GitHub projects',
+      logo: './skills/kei-github/assets/icon.svg',
+      composerIcon: './skills/kei-github/assets/icon.svg',
       longDescription: 'Use your authorized GitHub connection to select projects, check evidence, plan work and coordinate engineering tasks.',
       developerName: 'Kei GitHub contributors',
       category: 'Developer Tools',
