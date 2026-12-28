@@ -1,0 +1,87 @@
+name: Stage npm alpha release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing immutable alpha GitHub release tag (vX.Y.Z-alpha.N)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: kei-npm-alpha
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.repository == 'danakm564-collab/kei-github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: 24.24.0
+          package-manager-cache: false
+      - name: Verify immutable release and source
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)-alpha\.(0|[1-9][0-9]*)$ ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          [[ "v$(node -p "require('./package.json').version")" == "$RELEASE_TAG" ]]
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG")
+          jq -e --arg tag "$RELEASE_TAG" '.tag_name == $tag and .immutable == true and .draft == false and .prerelease == true' <<< "$release" >/dev/null
+          # The project's immutable releases use lightweight tags to verified commits.
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq '.object | [.type,.sha] | @tsv' |
+            grep -Fx "$(printf 'commit\t%s' "$GITHUB_SHA")"
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.commit.verification.verified' | grep -Fx true
+      - name: Validate and test reviewed source
+        run: |
+          set -euo pipefail
+          python3 scripts/validate.py
+          python3 -m unittest discover -s tests -v
+          node scripts/build-plugin.mjs --check
+          node --test tests/*.test.mjs
+          git diff --exit-code
+  stage:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: 24.24.0
+          package-manager-cache: false
+      - name: Use supported npm CLI and pack
+        run: |
+          set -euo pipefail
+          node -e 'if (Number(process.versions.node.split(".")[0]) < 22) process.exit(1)'
+          npm install --global npm@11.21.3 --ignore-scripts --registry=https://registry.npmjs.org/
+          test "$(npm --version)" = "11.21.3"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP" --json > "$RUNNER_TEMP/kei-pack.json"
+          tarball=$(jq -er '.[0].filename' "$RUNNER_TEMP/kei-pack.json")
+          version=$(node -p "require('./package.json').version")
+          test "$tarball" = "kei-github-$version.tgz"
+          sha256sum "$RUNNER_TEMP/$tarball"
+          jq '{version:.[0].version,integrity:.[0].integrity}' "$RUNNER_TEMP/kei-pack.json"
+      - name: Stage approved alpha package with OIDC provenance
+        env:
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+        run: |
+          set -euo pipefail
+          tarball=$(jq -er '.[0].filename' "$RUNNER_TEMP/kei-pack.json")
+          npm stage publish "$RUNNER_TEMP/$tarball" --tag alpha --access public --ignore-scripts --provenance
+          echo 'Staged only. A package maintainer must approve the exact version with 2FA.'

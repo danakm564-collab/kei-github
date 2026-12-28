@@ -213,3 +213,7 @@ Gunakan `task index set PREFIX OWNER/REPO` untuk pemetaan lokal per identitas Gi
 ## v1.2 candidate: OTA and compact context
 
 The new source candidate adds opt-in registry-backed OTA for a managed standalone skill, fast/standard/deep routing, per-session immutable blob reads, versioned KCP checkpoints and optional private-hub index/snapshot validation. Keep the source evidence and all live gates. See [v1.2 guide](docs/v12.md) for usage, compatibility, release requirements and verification boundaries. This branch is not a published release.
+
+### Trusted Publishing (alpha)
+
+See the [Trusted Publishing and OTA migration guide](docs/trusted-publishing.md) for maintainer configuration, approval and verified alpha updates. The alpha channel is opt-in.

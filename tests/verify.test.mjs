@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {connection,verifyMetadata} from '../lib/verify.mjs';
 import {readFileSync} from 'node:fs';
-const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url)));
+const pkg={...JSON.parse(readFileSync(new URL('../package.json',import.meta.url))),version:'1.2.0-alpha.1'};
 const entry={...pkg,_npmUser:'danakm <test@example.invalid>',dist:{
   integrity:'sha512-'+'a'.repeat(86)+'==',
   tarball:'https://registry.npmjs.org/kei-github/-/kei-github-'+pkg.version+'.tgz'}};

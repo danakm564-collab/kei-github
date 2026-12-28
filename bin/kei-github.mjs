@@ -50,7 +50,8 @@ try {
     case 'auto': case 'codex': case 'chatgpt': result=setup(action,arg); break;
     case 'verify': result=verifyRegistry(pkg); break;
     case 'install': case 'update': case 'rollback': case 'doctor': case 'uninstall': {
-      const identityCheck=['install','update'].includes(action) && process.env.npm_command==='exec'
+      const npmDistribution=process.env.npm_command==='exec'||fileURLToPath(root).split(/[\\/]/).includes('node_modules');
+      const identityCheck=['install','update'].includes(action) && npmDistribution
         ? verifyRegistry(pkg) : null;
       if(['rollback','uninstall'].includes(action)&&readOtaPolicy(homedir()).enabled) setOtaPolicy(homedir(),false);
       result=operate({home:homedir(),action,source:fileURLToPath(new URL('skills/kei-github',root)),version:pkg.version});
