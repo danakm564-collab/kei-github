@@ -3,7 +3,7 @@ name: kei-github
 description: "GitHub engineering and coordination. Use for Kei GitHub, kerjakan KK-001, ambil tugas, lanjutkan, bagi tugas, progres, setup, review, implementation and release."
 ---
 
-# Kei GitHub · 1.2.0-alpha.2
+# Kei GitHub · 1.2.0
 
 Use the shortest safe path in the user's language. Prefer the GitHub connector. Verify login, target and rights by read. Stop at missing authorization. Never disclose secrets or private context. For setup, version/OTA, pinning, bare invocation or missing connection load [setup](references/setup.md) (Hubungkan).
 

@@ -1,14 +1,14 @@
 {
   "name": "kei-github",
-  "version": "1.2.0-alpha.2",
+  "version": "1.2.0",
   "description": "Portable GitHub agent skill installer and shared task coordination",
   "type": "module",
   "homepage": "https://github.com/danakm564-collab/kei-github",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/danakm564-collab/kei-github.git" },
-  "engines": { "node": ">=22" },
+  "engines": { "node": ">=22.9.0", "npm": ">=11.21.3" },
   "bin": { "kei-github": "./bin/kei-github.mjs" },
-  "files": ["bin/", "lib/", "skills/", "README.md", "LICENSE", "SECURITY.md", "docs/"],
+  "files": ["bin/", "lib/", "skills/", "README.md", "LICENSE", "SECURITY.md", "CHANGELOG.md", "docs/"],
   "scripts": {
     "build:plugin": "node scripts/build-plugin.mjs",
     "check:plugin": "node scripts/build-plugin.mjs --check",

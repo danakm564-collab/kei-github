@@ -1,0 +1,21 @@
+# Changelog
+
+## 1.2.0 — proposed stable release
+
+- Correct npm verifier configuration isolation (distinct user/global npmrc paths), add cross-platform npm invocation and regression coverage.
+- Verify registry archive bytes against signed integrity, and match the local bundled skill before npm-managed install/update; allow `verify VERSION` for a reviewed older published release.
+- Keep opt-in OTA, fail-closed channels and rollback; support version-checked staged stable publishing with existing OIDC workflow and maintainer 2FA, without direct publish.
+- Consolidate installation, migration, Codex/MCP and ChatGPT documentation; add multi-OS/Node CI compatibility jobs and canonical LF checkout for reproducible generated manifests. See [release gates](docs/release-v120.md).
+
+## 1.2.0-alpha.2
+
+- Staged Trusted Publishing, exact workflow/subject and npm SLSA/matching attestations. Published alpha package; discovered immutable executable's npm config collision during live validation.
+
+## 1.2.0-alpha.1
+
+- Managed standalone OTA, versioned compact KCP/1 checkpoints, context routing, isolated immutable evidence cache, private-hub index and safe fallback.
+
+## 1.1.0 alpha series
+
+- Local skill installer and rollback, marketplace plugin, GitHub CLI adapter and local read-only MCP.
+- Conditional shared claims, owner-approved stopped-session recovery, deterministic dependency-aware scheduler and compact CLI output.

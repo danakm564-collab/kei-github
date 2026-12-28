@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
-import {compareVersions,ota,unpackSkill,setOtaPolicy,readOtaPolicy,download} from '../lib/ota.mjs';
+import {compareVersions,ota,unpackSkill,setOtaPolicy,readOtaPolicy,download,verifyBundle} from '../lib/ota.mjs';
 import {operate} from '../lib/install.mjs';
 const pkg=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url)));
 const source=path.resolve('skills/kei-github');
@@ -106,4 +106,20 @@ test('OIDC update fails closed when audit unavailable; no tar or mutation',async
   r.metadata.dist.attestations={url:'https://registry.npmjs.org/-/npm/v1/attestations/kei-github@1.2.0-alpha.2',provenance:{predicateType:'https://slsa.dev/provenance/v1'}};
   await assert.rejects(()=>ota({home,action:'refresh',channel:'alpha',pkg,fetchBytes:mock(r,calls),audit:()=>{throw Error('audit offline')}}),/offline/);
   assert.deepEqual(state(),before);assert.equal(calls.length,1);
+});
+
+test('registry verification checks bytes and exact local skill, not just metadata',async t=>{
+  const home=fs.mkdtempSync(path.join(os.tmpdir(),'kei-bundle-'));
+  t.after(()=>fs.rmSync(home,{recursive:true,force:true}));
+  const r=release('1.2.0-alpha.1'),verified={integrity:r.metadata.dist.integrity};
+  for(const [name,data] of unpackSkill(r.bytes,r.candidate,verified.integrity)){
+    const target=path.join(home,name);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,data);
+  }
+  const check=()=>verifyBundle(r.candidate,verified,home,async()=>r.bytes);
+  assert.equal((await check()).localBundleMatched,true);
+  fs.writeFileSync(path.join(home,'extra.md'),'extra');
+  await assert.rejects(check,/does not match/);
+  fs.rmSync(path.join(home,'extra.md'));fs.appendFileSync(path.join(home,'SKILL.md'),'tamper');
+  await assert.rejects(check,/does not match/);
+  await assert.rejects(()=>verifyBundle(r.candidate,verified,undefined,async()=>Buffer.from('tamper')),/integrity/);
 });
