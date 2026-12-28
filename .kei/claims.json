@@ -1,22 +1,5 @@
 {
   "schema": 1,
-  "revision": "5342473e-4104-4470-9368-8ac79a853701",
-  "claims": [
-    {
-      "code": "KEI-008",
-      "issue": 13,
-      "scope": [
-        "package.json",
-        "CHANGELOG.md",
-        "README.md",
-        "docs/setup.md",
-        "docs/approvals-and-updates.md",
-        "skills/kei-github/SKILL.md",
-        "plugins/kei-github/skills/kei-github/SKILL.md",
-        "plugins/kei-github/plugin.json"
-      ],
-      "session": "dd7950a5-828b-4f4a-9a57-3e31c196eb51",
-      "updated": "2026-12-28T07:59:45.392Z"
-    }
-  ]
+  "revision": "ea94f584-ca1f-41db-b270-77074ae43cf9",
+  "claims": []
 }
