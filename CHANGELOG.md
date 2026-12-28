@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0-alpha.1
+
+- Integrate the v1.2.0 and 1.2.1-alpha.1 candidate features with adaptive single-session, single-account parallel and multi-account planning.
+- Reuse the same authorized GitHub Issue and checkpoint for a copyable continuation prompt; no separate account-transfer or credential protocol. Preserve scoped approvals, claim gates and version-checkpoint boundaries.
+- Alpha distribution only; registry publication and host activation require separate verified evidence.
+
 ## 1.2.1-alpha.1 — proposed follow-up (unpublished)
 
 - Offer grouped and scoped automatic approval modes; avoid duplicate prompts while preserving exact authorization and mandatory CI/review/platform gates.

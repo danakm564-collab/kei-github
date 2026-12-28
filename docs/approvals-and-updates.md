@@ -1,6 +1,6 @@
 # Approval, private memory and automatic distribution
 
-Proposed follow-up **1.2.1-alpha.1**, not published. The maintainer and platform must independently authorize release; this does not change previous candidate approvals.
+Introduced in the **1.2.1-alpha.1** follow-up and included in the **1.3.0-alpha.1** candidate. The maintainer and platform must independently authorize release; this does not change previous candidate approvals.
 
 ## 1. One approval for a scoped plan
 
