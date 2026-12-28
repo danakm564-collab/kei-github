@@ -5,7 +5,7 @@
 - Correct npm verifier configuration isolation (distinct user/global npmrc paths), add cross-platform npm invocation and regression coverage.
 - Verify registry archive bytes against signed integrity, and match the local bundled skill before npm-managed install/update; allow `verify VERSION` for a reviewed older published release.
 - Keep opt-in OTA, fail-closed channels and rollback; support version-checked staged stable publishing with existing OIDC workflow and maintainer 2FA, without direct publish.
-- Consolidate installation, migration, Codex/MCP and ChatGPT documentation; add multi-OS/Node CI compatibility jobs. See [release gates](docs/release-v120.md).
+- Consolidate installation, migration, Codex/MCP and ChatGPT documentation; add multi-OS/Node CI compatibility jobs and canonical LF checkout for reproducible generated manifests. See [release gates](docs/release-v120.md).
 
 ## 1.2.0-alpha.2
 

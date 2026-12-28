@@ -14,7 +14,7 @@ This candidate prepares a release; it does not publish it. Registry state below 
 
 ## Candidate smoke tests before publication
 
-The v1.2.0 tarball was built with `npm pack --ignore-scripts`, installed into an isolated npm project (without scripts), and the packaged executable reported 1.2.0 and verified the real alpha.2 archive. The reviewed local candidate source updated a managed alpha.6 bundle to 1.2.0 and rolled back to the original digest. Full regression and source/plugin verification were run locally; see PR CI for other systems. This is not an npm install of published 1.2.0, which cannot be performed until release.
+The v1.2.0 tarball was built with `npm pack --ignore-scripts`, installed into an isolated npm project (without scripts), and the packaged executable reported 1.2.0 and verified the real alpha.2 archive. The reviewed local candidate source updated a managed alpha.6 bundle to 1.2.0 and rolled back to the original digest. Full regression and source/plugin verification were run locally; see PR CI for other systems. A real remote Codex marketplace install of the first candidate PR head returned version=1.2.0, installed=true, enabled=true in an isolated profile; registering the local stdio MCP through `codex mcp add` and listing it also succeeded. The first Windows CI run found Git CRLF conversion caused the exact generated manifest check to fail; `.gitattributes` now forces LF for text, verified by a checkout with `core.autocrlf=true`. Re-run exact-head CI across all OSes. This is not an npm install of published 1.2.0, which cannot be performed until release.
 
 ## Reproduce after approval
 
