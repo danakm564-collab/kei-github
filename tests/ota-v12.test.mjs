@@ -100,3 +100,10 @@ test('valid package contents and integrity must both match',()=>{
   assert.equal(unpackSkill(r.bytes,r.candidate,r.metadata.dist.integrity).size,3);
   assert.throws(()=>unpackSkill(r.bytes,{...r.candidate,version:'1.2.0-alpha.2'},r.metadata.dist.integrity),/manifest/);
 });
+test('OIDC update fails closed when audit unavailable; no tar or mutation',async t=>{
+  const {home,state}=fixture(t),r=release('1.2.0-alpha.2'),before=state(),calls=[];
+  r.metadata._npmUser={name:'GitHub Actions',approver:{name:'danakm'},trustedPublisher:{id:'github'}};
+  r.metadata.dist.attestations={url:'https://registry.npmjs.org/-/npm/v1/attestations/kei-github@1.2.0-alpha.2',provenance:{predicateType:'https://slsa.dev/provenance/v1'}};
+  await assert.rejects(()=>ota({home,action:'refresh',channel:'alpha',pkg,fetchBytes:mock(r,calls),audit:()=>{throw Error('audit offline')}}),/offline/);
+  assert.deepEqual(state(),before);assert.equal(calls.length,1);
+});
