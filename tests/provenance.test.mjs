@@ -49,6 +49,9 @@ test('audit uses a temporary exact manifest only, cleans up, and never downloads
     if(args[0]==='--version')return '11.21.3\n';
     assert.deepEqual(args.slice(0,5),['audit','signatures','--json','--include-attestations','--ignore-scripts']);
     assert.ok(args.includes('--registry='+registry));
+    const [user,global]=['userconfig','globalconfig'].map(key=>args.find(a=>a.startsWith('--'+key+'=')).split('=').slice(1).join('='));
+    assert.notEqual(user,global);
+    for(const file of [user,global])assert.equal(fs.readFileSync(file,'utf8'),'');
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir,'node_modules','kei-github','package.json'))),{name:pkg.name,version:pkg.version});
     assert.deepEqual(fs.readdirSync(path.join(dir,'node_modules','kei-github')),['package.json']);
     return JSON.stringify(report());
@@ -57,9 +60,9 @@ test('audit uses a temporary exact manifest only, cleans up, and never downloads
   assert.throws(()=>auditPackage(pkg,()=> '11.21.2'),/Update npm/);
 });
 
-test('alpha.1 installed skill migrates to alpha.2 from actual packed source, preserves opt-in, and rolls back',async t=>{
+test('alpha.1 installed skill migrates to stable candidate from actual packed source, preserves opt-in, and rolls back',async t=>{
   const {ota,readOtaPolicy}=await import('../lib/ota.mjs'),{operate}=await import('../lib/install.mjs');
-  const {execFileSync}=await import('node:child_process'),{createHash}=await import('node:crypto'),{tmpdir}=await import('node:os');
+  const {createHash}=await import('node:crypto'),{tmpdir}=await import('node:os');
   const dir=fs.mkdtempSync(path.join(tmpdir(),'kei-alpha2-migration-')),home=path.join(dir,'home');
   fs.mkdirSync(home);t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   const source=path.resolve('skills/kei-github'),old=path.join(dir,'old');
@@ -67,7 +70,8 @@ test('alpha.1 installed skill migrates to alpha.2 from actual packed source, pre
   const s=path.join(old,'SKILL.md');fs.writeFileSync(s,fs.readFileSync(s,'utf8').replace(pkg.version,'1.2.0-alpha.1'));
   operate({home,action:'install',source:old,version:'1.2.0-alpha.1'});
   await ota({home,pkg,action:'enable',channel:'alpha'});
-  const result=JSON.parse(execFileSync('npm',['pack','--ignore-scripts','--json','--pack-destination',dir],{encoding:'utf8',stdio:['ignore','pipe','ignore']}));
+  const {npmCall}=await import('../lib/verify.mjs');
+  const result=JSON.parse(npmCall(['pack','--ignore-scripts','--json','--pack-destination',dir]));
   const tar=fs.readFileSync(path.join(dir,result[0].filename)),hash=createHash('sha512').update(tar).digest();
   const candidate={...data,dist:{...data.dist,integrity:'sha512-'+hash.toString('base64')}};
   const audit=()=>{const r=report(s=>s.subject[0].digest.sha512=hash.toString('hex'));r.verified[0].attestationBundles[0]=bundle(publish,s=>s.subject[0].digest.sha512=hash.toString('hex'));return r};

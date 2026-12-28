@@ -1,36 +1,23 @@
-# Trusted Publishing and alpha OTA (v1.2.0-alpha.2+)
+# Trusted Publishing and release policy (v1.2)
 
-## Maintainer: configure once
+The npm Trusted Publisher was configured for the existing GitHub Actions workflow `publish-npm.yml`, repository `danakm564-collab/kei-github`, environment `npm-release`, with direct publish and dist-tag permissions disabled. Do not repeat the configuration or introduce secrets when it is already working. See [official policy](https://docs.npmjs.com/trusted-publishers/) and [staged publishing](https://docs.npmjs.com/staged-publishing/).
 
-Review and merge the workflow before configuring npm. Create a Trusted Publisher on the npm package Settings → Trusted Publishers using these exact values:
+## Maintainer release gates
 
-| Field | Value |
-|---|---|
-| Publisher | GitHub Actions |
-| Label | Kei GitHub Publisher (optional) |
-| Organization or user | danakm564-collab |
-| Repository | kei-github |
-| Workflow filename | publish-npm.yml |
-| Environment name | npm-release |
-| Allow npm publish | No |
-| Allow npm dist-tag | No |
+1. Review exact candidate SHA, all CI (including OS matrix), source/privacy and package contents, and prior-registry tests. Obtain explicit approval for the exact PR before merge. Verify main SHA/tree and signed commit, then run and verify main CI.
+2. Obtain separate approval for a release. Create the immutable GitHub release and lightweight tag pointing at that exact reviewed main commit. Stable `vX.Y.Z` must have `prerelease=false`; alpha `vX.Y.Z-alpha.N` must have `prerelease=true`. Do not move existing immutable tags.
+3. Dispatch **Stage npm release** on main with the exact existing immutable tag while main still points to it. The workflow validates the source, version, tag, commit signature and prerelease setting. OIDC stages only (`latest` for stable, `alpha` for alpha); no direct publish or dist-tag mutation command.
+4. Review the staged tarball, SHA-256/SHA-512, provenance and intended tag. A maintainer separately approves the exact stage using npm 2FA and release authorization. Staging is not publication.
+5. Independently verify registry tags, signatures/provenance, artifact digest, fresh exact-version installation, OTA update and rollback. Confirm old and new versions in isolated homes; do not advance a host distribution branch until approval and successful live validation. A release tag does not update ChatGPT personal Skills.
 
-No token or repository secret is required. Staging permission is implicit. Verify the workflow and environment before connecting. The immutable release must point to the verified main commit containing the workflow and package version. Dispatch **Stage npm alpha release** on main with the exact existing prerelease tag after approval, while main still points to that commit. The workflow only stages the alpha version; inspect the run and SHA-512, then approve the exact staged version in npm's website using maintainer 2FA. Never approve an unexpected staged version. Keep latest and beta unchanged. If staging or approval fails, stop and inspect rather than weakening verification. See [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) and [staged publishing](https://docs.npmjs.com/staged-publishing/).
+If staging, audit or approval fails, stop and inspect; never weaken TLS or verification. See [full release evidence/checklist](release-v120.md).
 
-## Users: one-time migration to the new verifier
+## Users: migration and verification
 
-Alpha.1 and older CLI binaries do not recognize OIDC publisher identity. Once alpha.2 is actually published and verified, use a current supported Node and npm >=11.21.3:
+Older CLI binaries (including alpha.1) do not recognize OIDC publisher identity, and the published alpha.2 has a duplicate-config audit bug. Its package is immutable. Use a corrected trusted source or reviewed newer registry CLI. After stable publication, use the [installation and migration guide](setup.md). Choose stable only when registry `latest` is actually stable; alpha remains opt-in.
 
-```sh
-npx kei-github@1.2.0-alpha.2 verify
-npx kei-github@1.2.0-alpha.2 update
-npx kei-github@1.2.0-alpha.2 ota enable alpha
-npx kei-github@1.2.0-alpha.2 ota status
-npx kei-github@alpha ota check
-```
-
-For a fresh standalone install replace update with install. Review source and provenance before executing a new npm package. A verification command in a package cannot protect against executing that package itself; npm's external signature audit can independently verify the package before running it. Existing opt-in policy is retained on update. For ongoing checks, run `npx kei-github@alpha ota refresh` or launch through `npx kei-github@alpha start` (after opting in); the CLI updates the managed skill, not the CLI binary. Pinned commands or unused CLIs do not auto-update. Users who did not choose alpha are not switched to alpha. See [v1.2 guide](v12.md) for rollback and host-managed updates. ChatGPT personal and workspace skills require the host's own updates or admin sync; npm cannot change accounts or force activation.
+With a reviewed corrected checkout, `node bin/kei-github.mjs verify 1.2.0-alpha.2` checks the real release and artifact; it does not execute the alpha.2 executable. The `verify VERSION` command requires an exact version, not a tag/range. External `npm audit signatures --json --include-attestations` of an isolated `npm install --ignore-scripts --save-exact` can verify the package before its first execution. The verifier in a package cannot protect against initial execution of that package itself.
 
 ## Verification policy
 
-Legacy releases through alpha.1 retain the original account check. Starting with alpha.2 the verifier requires npm's staged GitHub Actions publisher and named maintainer approval, plus a successful npm signature/provenance audit including both registry publish and SLSA bundles. It matches the package version and SHA-512 with the signed subjects, pins the SLSA certificate SAN to the exact GitHub workflow on main, and checks its repository IDs, source commit and dispatch event. An unavailable audit, missing bundle, policy mismatch or old npm stops installation/OTA without replacing the managed skill. The audit uses a temporary manifest-only dependency; no code from the candidate is downloaded or executed by the audit. The OTA path separately hashes the downloaded tarball and extracts skill files only. Staging and approval have not succeeded until actual registry metadata and isolated installation verify the released package.
+Legacy releases through alpha.1 retain the original publisher-account check; they are not claimed to have provenance. From alpha.2 require the staged GitHub Actions publisher, named maintainer approval, successful npm registry signature/provenance audit, npm publish and SLSA bundles, exact package version and SHA-512 signed subjects, pinned workflow certificate SAN on main, repository IDs, source commit and workflow dispatch event. Missing audit, old npm, unexpected identity or bundle mismatch fail closed. The audit uses distinct empty user/global npmrc files and a temporary manifest-only exact dependency without downloading/executing candidate scripts. The package artifact is separately SHA-512 checked and parsed using bounded regular-file extraction. npm-managed install/update additionally matches bundled skill bytes against the artifact. Neither npm nor this verifier changes personal ChatGPT Skills or credential/access settings.
