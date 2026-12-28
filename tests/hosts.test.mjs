@@ -88,3 +88,14 @@ test('stop on wrong origin, disabled plugin or failed update', () => {
     assert.equal(calls.some(args => args[0] === 'add'), false);
   }
 });
+
+test('channel tracking prints supported workspace action without claiming installation',()=>{
+  const never=()=>assert.fail('unexpected host mutation');
+  for(const channel of ['stable','beta','alpha']){
+    const report=setup('chatgpt','--track='+channel,never);
+    assert.equal(report['Branch, tag, or commit'],'release/'+channel);
+    assert.equal(report.installed,false);
+    assert.equal(report.activationVerified,false);
+  }
+  assert.throws(()=>setup('chatgpt','--track=other',never),/SHA/);
+});
