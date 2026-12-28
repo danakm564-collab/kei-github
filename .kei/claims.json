@@ -1,5 +1,15 @@
 {
   "schema": 1,
-  "revision": "cc58a47b-55aa-401d-bb57-fd9c98c9eab3",
-  "claims": []
+  "revision": "64c9bb7d-35ba-41a5-b876-1784010f0600",
+  "claims": [
+    {
+      "code": "KEI-008",
+      "issue": 13,
+      "scope": [
+        ".github/workflows/validate.yml"
+      ],
+      "session": "d52c11df-7866-4e21-9b4c-3b9cd46bbce2",
+      "updated": "2026-12-28T13:24:19.758464Z"
+    }
+  ]
 }
