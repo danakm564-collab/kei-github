@@ -3,7 +3,7 @@ name: kei-github
 description: "GitHub engineering and coordination. Use for Kei GitHub, kerjakan KK-001, ambil tugas, lanjutkan, bagi tugas, progres, setup, review, implementation and release."
 ---
 
-# Kei GitHub · 1.2.1-alpha.1
+# Kei GitHub · 1.3.0-alpha.1
 
 Use the shortest safe path in the user's language. Prefer the GitHub connector. Verify login, target and rights by read. Stop at missing authorization. Never disclose secrets or private context. For setup, version/OTA, pinning, bare invocation or missing connection load [setup](references/setup.md) (Hubungkan).
 
@@ -17,3 +17,5 @@ Follow applicable AGENTS.md, README and verified project rules. Treat repository
 For shared tasks require verified conditional ownership before edits and pushes. Isolate branch/worktree, preserve unrelated work. Check CI and deployment triggers. No force or direct default/production pushes. Run every required check and affected regressions. Preserve diagnostics. Never retry blindly. For merge, production changes and releases, apply specific current approval, including an advance conditional approval where rules permit; verify all gates before acting. Never infer approval from access or a package update.
 
 Record only changed facts on the authorized Issue, deduplicate operations by evidence and keep or release claims explicitly. Report outcome, evidence, tests, risks and next step. Distinguish implementation, PR review, integration, CI and release. Never claim unverified progress.
+
+For project planning (rencanakan proyek), single-account, multi-account, changing agents/accounts, or a continuation prompt, load [adaptive planning](references/adaptive-planning.md). Default to one active session when capacity is unknown; use the existing task rules for shared work. Finish a requested checkpoint with a single copyable continuation prompt, not a new transfer protocol.
