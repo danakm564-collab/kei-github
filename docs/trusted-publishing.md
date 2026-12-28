@@ -4,6 +4,8 @@ The npm Trusted Publisher was configured for the existing GitHub Actions workflo
 
 ## Maintainer release gates
 
+Where repository policy allows, the maintainer can approve one concrete conditional release plan upfront rather than re-answering the same question at each step. The current repository's specific PR approval and separate release gate remain in force; npm staged-package 2FA is mandatory. Once authorized, run the following stages in order without redundant prompts. See [approval and distribution flow](approvals-and-updates.md).
+
 1. Review exact candidate SHA, all CI (including OS matrix), source/privacy and package contents, and prior-registry tests. Obtain explicit approval for the exact PR before merge. Verify main SHA/tree and signed commit, then run and verify main CI.
 2. Obtain separate approval for a release. Create the immutable GitHub release and lightweight tag pointing at that exact reviewed main commit. Stable `vX.Y.Z` must have `prerelease=false`; alpha `vX.Y.Z-alpha.N` must have `prerelease=true`. Do not move existing immutable tags.
 3. Dispatch **Stage npm release** on main with the exact existing immutable tag while main still points to it. The workflow validates the source, version, tag, commit signature and prerelease setting. OIDC stages only (`latest` for stable, `alpha` for alpha); no direct publish or dist-tag mutation command.
