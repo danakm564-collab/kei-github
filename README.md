@@ -208,3 +208,8 @@ Pemulihan hanya melepas klaim. Tugas tetap memerlukan pemeriksaan dan klaim baru
 ### Scheduler dan ledger alpha.8
 
 Gunakan `task index set PREFIX OWNER/REPO` untuk pemetaan lokal per identitas GitHub, `task index list` untuk melihatnya, dan `task index remove PREFIX` untuk menghapusnya secara eksplisit. Repo diperiksa ulang saat digunakan. Gunakan `task plan OWNER/REPO --full` untuk semua baris, `task status OWNER/REPO --full` untuk deklarasi progres, dan `--operation ID` untuk replay dengan ID operasi yang sama. Output ringkas mempertahankan jumlah, revisi dan peringatan. Lihat [scheduler](docs/scheduler-alpha8.md), [ledger](docs/ledger-alpha8.md) dan [efisiensi](docs/efficiency-alpha8.md). Status deklaratif bukan bukti CI atau publikasi.
+
+
+## v1.2 candidate: OTA and compact context
+
+The new source candidate adds opt-in registry-backed OTA for a managed standalone skill, fast/standard/deep routing, per-session immutable blob reads, versioned KCP checkpoints and optional private-hub index/snapshot validation. Keep the source evidence and all live gates. See [v1.2 guide](docs/v12.md) for usage, compatibility, release requirements and verification boundaries. This branch is not a published release.

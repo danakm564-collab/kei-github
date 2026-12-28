@@ -65,3 +65,7 @@ Memory update evidence (or not applicable / failed):
 ```
 
 Attach evidence links from GitHub with secrets removed. Distinguish previous agent reports from your own evidence. If nothing was changed or claimed, say so.
+
+## Compact hub compatibility
+
+Use schema-1 `.kei/index.json` and `.kei/snapshot.json` only in an explicitly authorized private hub, with source blob identities and legacy document pointers. Keep original Issues, comments, decisions and release requirements. Read the [context guide](context.md); if source hashes differ, summaries are missing/ambiguous or access is unclear, fall back to full relevant originals. Update only changed facts on the authorized Issue or reviewed hub branch. Do not rewrite history or treat a compact checkpoint as a claim, approval or evidence of CI.

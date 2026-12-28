@@ -2,6 +2,8 @@
 import {delta} from '../lib/delta.mjs';
 import {recoveryUsage} from '../lib/recover.mjs';
 import {runTask} from '../lib/tasks.mjs';
+import {ota,readOtaPolicy,setOtaPolicy} from '../lib/ota.mjs';
+import {runContext} from '../lib/context.mjs';
 import { verifyRegistry, connection } from '../lib/verify.mjs';
 import { spawnSync } from 'node:child_process';
 import { setup, sync } from '../lib/hosts.mjs';
@@ -18,19 +20,28 @@ const pretty=args[0]==='--pretty';
 if(pretty) args.shift();
 const [action='help',arg,...extra]=args;
 try {
-  if(action==='delta' ? extra.length!==1 : action!=='task' && (extra.length || (arg && !['status','auto','codex','chatgpt'].includes(action)))) throw Error('Unexpected arguments');
+  if(action==='delta' ? extra.length!==1 : !['task','ota','context'].includes(action) && (extra.length || (arg && !['status','auto','codex','chatgpt'].includes(action)))) throw Error('Unexpected arguments');
   let result;
   switch(action) {
     case 'help': case '--help':
-      console.log('kei-github [--pretty] delta BASE_SHA HEAD_SHA | task init|list|plan|status|next|claim|heartbeat|release owner/repo [CODE] [SESSION] [--full] [--operation ID] | task index list|set PREFIX OWNER/REPO|remove PREFIX | {auto|codex|chatgpt} {SHA|--track} | sync | start | verify | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
+      console.log('kei-github [--pretty] delta BASE_SHA HEAD_SHA | task init|list|plan|status|next|claim|heartbeat|release owner/repo [CODE] [SESSION] [--full] [--operation ID] | task index list|set PREFIX OWNER/REPO|remove PREFIX | {auto|codex|chatgpt} {SHA|--track=stable|--track=beta|--track=alpha|--track} | ota status|enable CHANNEL|disable|check [CHANNEL]|refresh [CHANNEL] | context schema|route|hub|files|pack|decode | sync | start | verify | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
       console.log('kei-github '+recoveryUsage);
       break;
     case 'delta': result=delta(arg,extra[0]); break;
     case 'task': result=runTask(args.slice(1)); break;
+    case 'ota': {
+      if(extra.length>1||(!['enable','check','refresh'].includes(arg)&&extra.length)||arg==='enable'&&!extra.length) throw Error('Invalid OTA arguments');
+      result=await ota({action:arg??'status',channel:extra[0],pkg}); break;
+    }
+    case 'context': result=runContext(args.slice(1)); break;
     case '--version': console.log(pkg.version); break;
     case 'sync': result=sync(); break;
     case 'start': {
-      sync();
+      const installed=operate({home:homedir(),action:'doctor'}).installed;
+      if(installed){
+        const report=await ota({action:'start',pkg});
+        console.error(JSON.stringify(report));
+      } else sync();
       const child=spawnSync('codex', [], {stdio:'inherit'});
       if (child.error) throw child.error;
       process.exitCode=child.status ?? 1;
@@ -41,6 +52,7 @@ try {
     case 'install': case 'update': case 'rollback': case 'doctor': case 'uninstall': {
       const identityCheck=['install','update'].includes(action) && process.env.npm_command==='exec'
         ? verifyRegistry(pkg) : null;
+      if(['rollback','uninstall'].includes(action)&&readOtaPolicy(homedir()).enabled) setOtaPolicy(homedir(),false);
       result=operate({home:homedir(),action,source:fileURLToPath(new URL('skills/kei-github',root)),version:pkg.version});
       if (['install','update','doctor'].includes(action)) {
         result={...result,scope:'local-user',registryCheck:identityCheck,connection:connection()};
