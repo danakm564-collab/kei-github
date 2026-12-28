@@ -1,19 +1,5 @@
 {
   "schema": 1,
-  "revision": "59ec9405-3c7a-4ebe-b044-4daeaf323e0f",
-  "claims": [
-    {
-      "code": "KEI-008",
-      "issue": 13,
-      "scope": [
-        "skills/kei-github/SKILL.md",
-        "skills/kei-github/references/adaptive-planning.md",
-        "plugins/kei-github/skills/kei-github/SKILL.md",
-        "plugins/kei-github/skills/kei-github/references/adaptive-planning.md",
-        "tests/test_adaptive_planning.py"
-      ],
-      "session": "cc2072c9-1012-4add-90ed-4f07ed62a666",
-      "updated": "2026-12-28T07:30:19.526Z"
-    }
-  ]
+  "revision": "28bb8a6b-abc8-4820-8b5a-85508781f561",
+  "claims": []
 }
