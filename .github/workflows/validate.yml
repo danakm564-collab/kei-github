@@ -28,6 +28,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
+        # macOS CI is deferred for this alpha until reliable runner allocation is available.
         os: [ubuntu-latest, windows-latest]
         node: ['22', '24']
     runs-on: ${{ matrix.os }}
@@ -43,53 +44,3 @@ jobs:
       - run: npm test
       - run: npm run check:plugin
       - run: npm pack --dry-run --ignore-scripts
-  macos-compatibility:
-    name: compatibility (macos-15-intel, 22+24)
-    runs-on: macos-15-intel
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
-        id: checkout
-        with:
-          persist-credentials: false
-      - name: Set up Node 22
-        id: node22
-        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
-        with:
-          node-version: '22'
-          package-manager-cache: false
-      - name: Test macOS with Node 22
-        id: test22
-        if: ${{ !cancelled() && steps.node22.outcome == 'success' }}
-        run: |
-          node -e "if (Number(process.versions.node.split('.')[0]) !== 22) process.exit(1)"
-          npm test
-          npm run check:plugin
-          npm pack --dry-run --ignore-scripts
-      - name: Set up Node 24
-        id: node24
-        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
-        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
-        with:
-          node-version: '24'
-          package-manager-cache: false
-      - name: Test macOS with Node 24
-        id: test24
-        if: ${{ !cancelled() && steps.node24.outcome == 'success' }}
-        run: |
-          node -e "if (Number(process.versions.node.split('.')[0]) !== 24) process.exit(1)"
-          npm test
-          npm run check:plugin
-          npm pack --dry-run --ignore-scripts
-      - name: Require both macOS suites to pass
-        if: ${{ !cancelled() }}
-        env:
-          NODE22_SETUP: ${{ steps.node22.outcome }}
-          NODE22_TEST: ${{ steps.test22.outcome }}
-          NODE24_SETUP: ${{ steps.node24.outcome }}
-          NODE24_TEST: ${{ steps.test24.outcome }}
-        run: |
-          test "$NODE22_SETUP" = success
-          test "$NODE22_TEST" = success
-          test "$NODE24_SETUP" = success
-          test "$NODE24_TEST" = success

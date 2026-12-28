@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1-alpha.1 — proposed follow-up (unpublished)
+
+- Offer grouped and scoped automatic approval modes; avoid duplicate prompts while preserving exact authorization and mandatory CI/review/platform gates.
+- Emit a local version-transition receipt for optional private-hub reconciliation, without automatic remote writes or private configuration in the public bundle.
+- Opt into launch-time verified OTA during one install/update command; preserve default opt-out, channel, rollback and host limitations.
+
 ## 1.2.0 — proposed stable release
 
 - Correct npm verifier configuration isolation (distinct user/global npmrc paths), add cross-platform npm invocation and regression coverage.

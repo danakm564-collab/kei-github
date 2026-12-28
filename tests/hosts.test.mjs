@@ -73,6 +73,8 @@ test('refresh only Kei and verify the resulting version', () => {
   const calls = [];
   const result = sync(args => { calls.push(args); return JSON.stringify(responses.shift()); });
   assert.equal(result.version,'2');
+  assert.equal(result.hubSync.status,'pending-host-action');
+  assert.equal(result.hubSync.previous,'1');assert.equal(result.hubSync.current,'2');
   assert.deepEqual(calls[2], ['marketplace','upgrade',market,'--json']);
   assert.deepEqual(calls[4], ['add',id]);
 });

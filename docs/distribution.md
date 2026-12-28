@@ -69,6 +69,8 @@ Next stage, if approved: create a dedicated GitHub App with selected-repository 
 
 ## 5. Release and public directory gates
 
+See [grouped approval plans and automatic distribution](approvals-and-updates.md). A successful release should lead to distribution for users who explicitly selected a verified tracking channel, without forcing updates to pinned or personal-host installations.
+
 - Confirm repository access, package name availability, branch protection and package privacy scan.
 - Run tests on supported OSes, create signed immutable release/tag and provenance/checksum, and package only reviewed files. Never publish from a pull request's unreviewed branch.
 - Admin completes workspace pilot and a second authorized account tests its own repositories. A public release is not proof of a ChatGPT directory listing.

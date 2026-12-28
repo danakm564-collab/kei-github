@@ -33,6 +33,8 @@ Dari checkout source **yang sudah ditinjau** (tanpa npm registry): `node bin/kei
 
 ### Update dan rollback
 
+Planned 1.2.1-alpha.1 follow-up (not yet released): for a reviewed checkout, `node bin/kei-github.mjs install --auto-update=stable` or `update --auto-update=stable` combines installation and explicit local OTA consent. Choose alpha/beta deliberately, and launch via `kei-github start` to check updates. Without the flag, existing opt-in settings are not changed. After a verified version change, the CLI reports a pending optional hub checkpoint; it does not write to GitHub. See [approval modes and updates](approvals-and-updates.md).
+
 Untuk migrasi pertama dari executable lama, setelah 1.2.0 dipublikasikan dan diverifikasi:
 
 ```sh

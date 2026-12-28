@@ -13,6 +13,7 @@ import { readFileSync } from 'node:fs';
 import { operate } from '../lib/install.mjs';
 import { identity,login,repositories,repoStatus } from '../lib/github.mjs';
 import { serve } from '../lib/mcp.mjs';
+import { versionCheckpoint } from '../lib/update-notice.mjs';
 const root=new URL('../',import.meta.url);
 const pkg=JSON.parse(readFileSync(new URL('package.json',root)));
 const args=process.argv.slice(2);
@@ -20,11 +21,13 @@ const pretty=args[0]==='--pretty';
 if(pretty) args.shift();
 const [action='help',arg,...extra]=args;
 try {
-  if(action==='delta' ? extra.length!==1 : !['task','ota','context'].includes(action) && (extra.length || (arg && !['status','auto','codex','chatgpt','verify'].includes(action)))) throw Error('Unexpected arguments');
+  const autoUpdate=['install','update'].includes(action)&&arg!==undefined;
+  if(autoUpdate&&!/^--auto-update=(stable|beta|alpha)$/.test(arg)) throw Error('Use --auto-update=stable|beta|alpha');
+  if(action==='delta' ? extra.length!==1 : !['task','ota','context'].includes(action) && (extra.length || (arg && !autoUpdate && !['status','auto','codex','chatgpt','verify'].includes(action)))) throw Error('Unexpected arguments');
   let result;
   switch(action) {
     case 'help': case '--help':
-      console.log('kei-github [--pretty] delta BASE_SHA HEAD_SHA | task init|list|plan|status|next|claim|heartbeat|release owner/repo [CODE] [SESSION] [--full] [--operation ID] | task index list|set PREFIX OWNER/REPO|remove PREFIX | {auto|codex|chatgpt} {SHA|--track=stable|--track=beta|--track=alpha|--track} | ota status|enable CHANNEL|disable|check [CHANNEL]|refresh [CHANNEL] | context schema|route|hub|files|pack|decode | sync | start | verify [VERSION] | install | update | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
+      console.log('kei-github [--pretty] delta BASE_SHA HEAD_SHA | task init|list|plan|status|next|claim|heartbeat|release owner/repo [CODE] [SESSION] [--full] [--operation ID] | task index list|set PREFIX OWNER/REPO|remove PREFIX | {auto|codex|chatgpt} {SHA|--track=stable|--track=beta|--track=alpha|--track} | ota status|enable CHANNEL|disable|check [CHANNEL]|refresh [CHANNEL] | context schema|route|hub|files|pack|decode | sync | start | verify [VERSION] | install [--auto-update=CHANNEL] | update [--auto-update=CHANNEL] | rollback | doctor | uninstall | login | whoami | repos | status owner/repo | mcp | --version');
       console.log('kei-github '+recoveryUsage);
       break;
     case 'delta': result=delta(arg,extra[0]); break;
@@ -41,7 +44,7 @@ try {
       if(installed){
         const report=await ota({action:'start',pkg});
         console.error(JSON.stringify(report));
-      } else sync();
+      } else { const report=sync(); if(report.hubSync) console.error(JSON.stringify(report)); }
       const child=spawnSync('codex', [], {stdio:'inherit'});
       if (child.error) throw child.error;
       process.exitCode=child.status ?? 1;
@@ -53,11 +56,17 @@ try {
       result=await verifyBundle(candidate,verifyRegistry(candidate));break;
     }
     case 'install': case 'update': case 'rollback': case 'doctor': case 'uninstall': {
+      const previous=['update','rollback'].includes(action)?operate({home:homedir(),action:'doctor'}).installed:null;
       const npmDistribution=process.env.npm_command==='exec'||fileURLToPath(root).split(/[\\/]/).includes('node_modules');
       const identityCheck=['install','update'].includes(action) && npmDistribution
         ? await verifyBundle(pkg,verifyRegistry(pkg),fileURLToPath(new URL('skills/kei-github',root))) : null;
       if(['rollback','uninstall'].includes(action)&&readOtaPolicy(homedir()).enabled) setOtaPolicy(homedir(),false);
-      result=operate({home:homedir(),action,source:fileURLToPath(new URL('skills/kei-github',root)),version:pkg.version});
+      result=operate({home:homedir(),action,source:fileURLToPath(new URL('skills/kei-github',root)),version:pkg.version,expected:previous??undefined});
+      if (autoUpdate) {
+        try { result={...result,otaPolicy:setOtaPolicy(homedir(),true,arg.slice('--auto-update='.length))}; }
+        catch(e){ throw Error('Skill install/update completed, but OTA opt-in failed: '+e.message+'. Inspect doctor and ota status before retrying.'); }
+      }
+      if (['update','rollback'].includes(action)) result={...result,...versionCheckpoint(previous?.version,result.version)};
       if (['install','update','doctor'].includes(action)) {
         result={...result,scope:'local-user',registryCheck:identityCheck,connection:connection()};
       }

@@ -47,9 +47,9 @@ test('off by default; enable alpha; automatic start verifies package, reads back
   assert.equal((await call('status')).policy.enabled,false);
   await call('enable','alpha');
   const checked=await call('check',undefined,mock(data,calls));assert.equal(checked.newer,true);assert.equal(calls.length,1);
-  const r=await call('start',undefined,mock(data,calls));assert.equal(r.updated,true);assert.equal(r.bundleVerified,true);assert.equal(r.hostActivation,'unverified');
+  const r=await call('start',undefined,mock(data,calls));assert.equal(r.updated,true);assert.equal(r.bundleVerified,true);assert.equal(r.hostActivation,'unverified');assert.equal(r.hubSync.status,'pending-host-action');assert.equal(r.hubSync.previous,'1.1.0-alpha.8');
   assert.equal(state().version,'1.2.0-alpha.1');assert.equal(calls.length,3);
-  assert.equal((await call('start',undefined,mock(data,calls))).updated,false);assert.equal(calls.length,4);
+  const unchanged=await call('start',undefined,mock(data,calls));assert.equal(unchanged.updated,false);assert.equal(unchanged.hubSync,undefined);assert.equal(calls.length,4);
   setOtaPolicy(home,false);
   assert.equal(operate({home,action:'rollback'}).version,'1.1.0-alpha.8');
   assert.equal(readOtaPolicy(home).enabled,false);
