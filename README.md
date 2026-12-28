@@ -2,7 +2,7 @@
 
 Open-source Agent Skill for GitHub engineering, repository audits, task coordination and verified handoffs. Kei GitHub is independent of GitHub and OpenAI; it does not grant access, run background agents, or store GitHub credentials.
 
-[Installation](docs/setup.md) · [Updates & rollback](docs/v12.md) · [Security](SECURITY.md) · [Releases](docs/trusted-publishing.md) · [Changelog](CHANGELOG.md)
+[Installation](docs/setup.md) · [Updates & rollback](docs/v12.md) · [Approval modes & auto-update](docs/approvals-and-updates.md) · [Security](SECURITY.md) · [Releases](docs/trusted-publishing.md) · [Changelog](CHANGELOG.md)
 
 ## Choose one installation route
 
@@ -17,7 +17,7 @@ Open-source Agent Skill for GitHub engineering, repository audits, task coordina
 
 Replace `REVIEWED_SHA` with an exact 40-character reviewed Git commit. Do not install a plugin and standalone copy in the same host if you want to avoid duplicate discovery.
 
-**Release status:** this source targets v1.2.0. The prior registry release is `1.2.0-alpha.2` on the opt-in alpha tag and `1.1.0-alpha.6` on latest at the time of candidate preparation. The alpha.2 executable has an npm config collision in the verifier; do not bypass it. The stable commands above become available only after publication. See [verified evidence and migration](docs/release-v120.md). Check actual live versions with `npm view kei-github dist-tags --json`.
+**Release status:** this follow-up source targets the unpublished 1.2.1-alpha.1 candidate, based on the reviewed v1.2.0 candidate. The original stable publication gates remain unchanged. The prior registry release is `1.2.0-alpha.2` on the opt-in alpha tag and `1.1.0-alpha.6` on latest at the time of candidate preparation. The alpha.2 executable has an npm config collision in the verifier; do not bypass it. The stable commands above become available only after publication. See [verified evidence and migration](docs/release-v120.md). Check actual live versions with `npm view kei-github dist-tags --json`.
 
 For a reviewed source checkout (no npm publication needed), use `node bin/kei-github.mjs install`. The installer copies the reviewed local bundle; it is not a proof of registry publication. See [full bilingual setup](docs/setup.md), including how to independently verify the npm package before executing it.
 
@@ -26,7 +26,7 @@ For a reviewed source checkout (no npm publication needed), use `node bin/kei-gi
 1. Connect GitHub through the host's official connector, or run `kei-github login` with `gh` installed and review its browser authorization. Each user authorizes their own account.
 2. Use `$kei-github` or select/tag Kei GitHub in a compatible host. Ask for your accessible repositories or specify `owner/repository`.
 3. Start read-only: “Show my authenticated GitHub account, repository, branch and latest checks. Do not change anything.”
-4. To implement a task, supply the repo, scope and acceptance criteria. Kei verifies current rules, issues, claims, dependencies and checks; it uses a separate branch and explicitly approved merge/release actions.
+4. To implement a task, supply the repo, scope and acceptance criteria. Kei verifies current rules, issues, claims, dependencies and checks; it uses a separate branch and grouped or automatic-in-scope approval modes while respecting exact merge/release gates.
 
 | Command | Purpose |
 | --- | --- |
@@ -61,7 +61,7 @@ Only initialize shared coordination after authorization and trigger checks (`tas
 
 Kei GitHub membantu mengelola pekerjaan GitHub tanpa menyimpan token sendiri atau mengikat pengguna pada akun pembuat. Pilih satu jalur instalasi sesuai host. Untuk ChatGPT, gunakan Skills atau marketplace yang didukung; koneksi GitHub tetap menggunakan akun masing-masing. Untuk Codex terminal, pilih plugin atau skill lokal. [Panduan instalasi dan pembaruan tanpa ZIP](docs/setup.md).
 
-Panggil Kei dengan nama yang didukung host, misalnya `$kei-github` atau pilih/tag Kei GitHub. Contoh: “Verifikasi repositori owner/repo, cek PR dan CI, jangan mengubah apa pun.” Merge, rilis, produksi dan perubahan akses tetap memerlukan persetujuan khusus. Pembaruan CLI/npm bukan pembaruan otomatis Skill personal ChatGPT.
+Panggil Kei dengan nama yang didukung host, misalnya `$kei-github` atau pilih/tag Kei GitHub. Contoh: “Verifikasi repositori owner/repo, cek PR dan CI, jangan mengubah apa pun.” Pilih Tanya, Setujui semua langkah yang tercantum, atau Otomatis dalam scope; persetujuan boleh dikumpulkan sekali jika aturan repo mengizinkan. Gate khusus untuk merge/rilis/produksi/perubahan akses tetap berlaku. Pembaruan CLI/npm bukan pembaruan otomatis Skill personal ChatGPT.
 
 ## Development
 
