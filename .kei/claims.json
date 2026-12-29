@@ -1,5 +1,28 @@
 {
   "schema": 1,
-  "revision": "d3576ad0-8e38-4842-bbee-e3a807d76fdb",
-  "claims": []
+  "revision": "3561f43d-33d5-4d3a-b9d1-f9a6dca5292d",
+  "claims": [
+    {
+      "code": "KEI-009",
+      "issue": 17,
+      "scope": [
+        "lib/context-engine.mjs",
+        "lib/context.mjs",
+        "bin/kei-github.mjs",
+        "tests/context-v14.test.mjs",
+        "scripts/benchmark-v14.mjs",
+        "docs/v14.md",
+        "README.md",
+        "CHANGELOG.md",
+        "package.json",
+        "skills/kei-github/SKILL.md",
+        "skills/kei-github/references/context.md",
+        "plugins/kei-github/plugin.json",
+        "plugins/kei-github/skills/kei-github/SKILL.md",
+        "plugins/kei-github/skills/kei-github/references/context.md"
+      ],
+      "session": "cbcc8685-e0ad-4c83-a88e-6cc534561a5c",
+      "updated": "2026-12-29T12:46:06.250Z"
+    }
+  ]
 }
