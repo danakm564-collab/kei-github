@@ -17,7 +17,7 @@ Open-source Agent Skill for GitHub engineering, repository audits, task coordina
 
 Replace `REVIEWED_SHA` with an exact 40-character reviewed Git commit. Do not install a plugin and standalone copy in the same host if you want to avoid duplicate discovery.
 
-**Release status:** this source targets 1.3.0-alpha.1, integrating the v1.2.0 and 1.2.1-alpha.1 candidates with adaptive planning and prompt-based continuation. It does not imply registry publication. Once the exact alpha package is published and verified, opt in explicitly with `npx kei-github@1.3.0-alpha.1 install` (or `update` for an existing managed installation). The original stable publication gates remain unchanged. The prior registry release is `1.2.0-alpha.2` on the opt-in alpha tag and `1.1.0-alpha.6` on latest at the time of candidate preparation. The alpha.2 executable has an npm config collision in the verifier; do not bypass it. The stable commands above become available only after publication. See [verified evidence and migration](docs/release-v120.md). Check actual live versions with `npm view kei-github dist-tags --json`.
+**Release status:** this source targets the unpublished 1.4.0-alpha.1 candidate, building on 1.3.0-alpha.1 adaptive planning. It does not imply npm publication or host activation. Prior stable and alpha publication gates remain unchanged; see [verified evidence and migration](docs/release-v120.md). Check actual live versions with `npm view kei-github dist-tags --json`. The published 1.2.0-alpha.2 verifier has a documented npm config collision; do not bypass it. Once the exact new candidate is published and verified, explicitly opt in to its alpha channel.
 
 For a reviewed source checkout (no npm publication needed), use `node bin/kei-github.mjs install`. The installer copies the reviewed local bundle; it is not a proof of registry publication. See [full bilingual setup](docs/setup.md), including how to independently verify the npm package before executing it.
 
@@ -56,6 +56,10 @@ kei-github task release OWNER/REPO KK-001 SESSION
 ```
 
 Only initialize shared coordination after authorization and trigger checks (`task init OWNER/REPO`, `task index set KK OWNER/REPO`). For owner-approved recovery of an exact stopped session use `task recover` (preview first); see the [claims protocol](skills/kei-github/references/tasks.md). For compact context and KCP/1, see the [v1.2 guide](docs/v12.md). [Scheduler](docs/scheduler-alpha8.md) · [Ledger](docs/ledger-alpha8.md) · [Efficiency](docs/efficiency-alpha8.md).
+
+## Context efficiency (v1.4 candidate)
+
+`context select`, `context budget`, `context snapshot` and `context delta` use caller-provided, verified inputs via stdin. They are offline advisory helpers: mandatory instructions and live gates remain authoritative. Token counts require a separately available local tokenizer; bytes are explicitly labeled and not token estimates. No persistent private content cache, automatic GitHub writes or automatic host update. See [v1.4 usage, benchmarks and pilot protocol](docs/v14.md).
 
 ## Bahasa Indonesia
 
