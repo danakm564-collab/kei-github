@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0-alpha.1 — candidate
+
+- Add offline manifest-based context selection with dependency closure and mandatory path preservation.
+- Add measured raw/KCP budget selection, explicit overflow, and optional local o200k tokenization (no runtime dependency).
+- Add identity-scoped metadata snapshots and incremental deltas with exact prior-digest checks and explicit removals.
+- Add reproducible offline token benchmark and regression tests; live host quality/total token pilots and registry publication are separate gates.
+
 ## 1.3.0-alpha.1
 
 - Integrate the v1.2.0 and 1.2.1-alpha.1 candidate features with adaptive single-session, single-account parallel and multi-account planning.
